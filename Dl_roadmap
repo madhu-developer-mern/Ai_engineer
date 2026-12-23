@@ -1,0 +1,129 @@
+Classical Reinforcement Learning – Roadmap
+Phase 1: Fundamental Concepts
+No.	Concept	Status
+1	Introduction to Reinforcement Learning	Completed
+2	Supervised Learning vs Reinforcement Learning	Pending
+3	Agent	Pending
+4	Environment	Pending
+5	State	Pending
+6	Observation	Pending
+7	State Space	Pending
+8	Action	Pending
+9	Action Space	Pending
+10	Reward	Pending
+11	Reward Function	Pending
+12	Policy	Pending
+13	Deterministic Policy	Pending
+14	Stochastic Policy	Pending
+15	Episode	Pending
+16	Time Step	Pending
+17	State Transition	Pending
+18	Initial State and Terminal State	Pending
+19	Experience and Trajectory	Pending
+Phase 2: Mathematical Concepts
+No.	Concept
+20	Immediate Reward
+21	Cumulative Reward
+22	Return
+23	Discount Factor (Gamma)
+24	Expected Return
+25	Transition Probability
+26	Markov Property
+27	Markov Chain
+28	Markov Reward Process (MRP)
+29	Markov Decision Process (MDP)
+30	Partially Observable MDP (POMDP)
+31	State Value Function — V(s)
+32	Action Value Function — Q(s,a)
+33	Optimal Value Function
+34	Optimal Policy
+35	Advantage Function
+36	Bellman Expectation Equation
+37	Bellman Optimality Equation
+Phase 3: Learning Techniques and Strategies
+No.	Concept
+38	Exploration
+39	Exploitation
+40	Exploration vs Exploitation Trade-off
+41	Greedy Strategy
+42	Epsilon-Greedy Strategy
+43	Epsilon Decay
+44	Softmax Exploration
+45	Upper Confidence Bound (UCB)
+46	Thompson Sampling
+47	Learning Rate (Alpha)
+48	Delayed Reward
+49	Sparse Reward
+50	Dense Reward
+51	Reward Shaping
+52	Reward Hacking
+53	Credit Assignment Problem
+54	Bootstrapping
+55	Model-Based Learning
+56	Model-Free Learning
+57	On-Policy Learning
+58	Off-Policy Learning
+59	Value-Based Learning
+60	Policy-Based Learning
+Phase 4: Classical Reinforcement Learning Algorithms
+No.	Algorithm / Method	Category
+61	Multi-Armed Bandit	Bandit
+62	Contextual Bandit	Bandit
+63	Dynamic Programming	Model-based planning
+64	Policy Evaluation	Dynamic Programming
+65	Policy Improvement	Dynamic Programming
+66	Policy Iteration	Dynamic Programming
+67	Value Iteration	Dynamic Programming
+68	Monte Carlo Prediction	Monte Carlo
+69	Monte Carlo Control	Monte Carlo
+70	First-Visit Monte Carlo	Monte Carlo
+71	Every-Visit Monte Carlo	Monte Carlo
+72	Temporal Difference Learning	TD Learning
+73	TD(0)	TD Learning
+74	Q-Learning	Off-policy
+75	SARSA	On-policy
+76	Expected SARSA	TD Learning
+77	Double Q-Learning	Off-policy
+78	N-Step TD Learning	TD Learning
+79	Eligibility Traces	Learning technique
+80	TD(Lambda)	TD Learning
+81	SARSA(Lambda)	On-policy
+82	Dyna-Q	Model-based and model-free
+83	Prioritized Sweeping	Model-based planning
+84	Tabular Policy Gradient	Policy-based
+85	REINFORCE with Tabular Policy	Policy-based
+86	Tabular Actor-Critic	Actor-Critic
+Phase 5: Advanced Classical RL Concepts
+No.	Concept
+87	Tabular Reinforcement Learning
+88	Q-Table
+89	State Space Discretization
+90	Curse of Dimensionality
+91	Linear Function Approximation
+92	Sample Efficiency
+93	Convergence
+94	Online Reinforcement Learning
+95	Offline Reinforcement Learning
+96	Self-Play
+97	Multi-Agent Reinforcement Learning
+98	Goal-Conditioned Reinforcement Learning
+99	Transfer Learning in RL
+100	Limitations of Classical Reinforcement Learning
+Phase 6: Practical Implementation
+No.	Topic
+101	Python RL Environment Setup
+102	Gymnasium Fundamentals
+103	Creating a Custom Environment
+104	Defining State Space
+105	Defining Action Space
+106	Implementing Reward Functions
+107	Implementing Q-Table
+108	Training an Agent
+109	Hyperparameter Tuning
+110	Model Evaluation
+111	Algorithm Comparison
+112	Saving and Loading Trained Agents
+113	Real-Time Inference
+114	API Development
+115	Model Deployment
+116	Production Monitoring and Retraining
