@@ -414,3 +414,12 @@ Phase 15: Large-Scale Unsupervised Learning
 18. Training with Millions of Records
 19. Inference Optimization
 20. Cost Optimization
+
+
+Algorithms in Traditional ML vs Deep Learning
+Learning paradigm	Traditional ML algorithms	Deep Learning techniques
+Supervised	Linear Regression, Logistic Regression, Decision Tree, Random Forest, SVM, XGBoost	ANN, CNN, RNN, LSTM, Transformers trained with labels
+Unsupervised	K-Means, DBSCAN, PCA, GMM, Apriori	Autoencoders, VAE, GANs, Deep Clustering
+Semi-Supervised	Label Propagation, Label Spreading, Self-Training	FixMatch, MixMatch, Mean Teacher
+Self-Supervised	Classical matrix factorization with self-generated reconstruction targets	BERT, GPT pretraining, SimCLR, MAE
+Reinforcement	Q-Learning, SARSA, Monte Carlo, Tabular TD Learning	DQN, Deep PPO, A3C, DDPG, SAC
