@@ -1,0 +1,317 @@
+Phase 1: CNN Fundamentals
+1. Introduction to CNN
+2. ANN vs CNN
+3. Why CNN is required
+4. Applications of CNN
+5. How computers understand images
+6. Pixels and pixel intensity
+7. Grayscale images
+8. RGB images
+9. Image channels
+10. Image dimensions and tensors
+11. Spatial relationships
+12. Image normalization
+Phase 2: Convolution Operations
+13. Convolution operation
+14. Cross-correlation operation
+15. Filters and kernels
+16. Kernel dimensions
+17. Kernel weights and bias
+18. Sliding window operation
+19. Element-wise multiplication
+20. Feature extraction
+21. Feature maps
+22. Edge detection
+23. Horizontal and vertical filters
+24. Stride
+25. Padding
+26. Valid padding
+27. Same padding
+28. Output dimension calculation
+29. Single-channel convolution
+30. Multi-channel convolution
+31. Multiple filters
+32. Parameter sharing
+33. Local connectivity
+34. Receptive field
+Phase 3: Activation Functions
+35. Linear and nonlinear transformations
+36. ReLU
+37. Leaky ReLU
+38. Parametric ReLU
+39. ELU
+40. Sigmoid
+41. Tanh
+42. Softmax
+43. Activation function selection
+44. Dying ReLU problem
+Phase 4: Pooling Operations
+45. Introduction to pooling
+46. Max pooling
+47. Average pooling
+48. Global max pooling
+49. Global average pooling
+50. Pooling window size
+51. Pooling stride
+52. Spatial downsampling
+53. Pooling output dimension calculation
+54. Translation equivariance and invariance
+Phase 5: CNN Architecture
+55. Input layer
+56. Convolutional layer
+57. Activation layer
+58. Pooling layer
+59. Multiple convolutional layers
+60. Flatten layer
+61. Fully connected layer
+62. Output layer
+63. Hierarchical feature learning
+64. Low-level feature extraction
+65. Mid-level feature extraction
+66. High-level feature extraction
+67. Trainable parameters
+68. Non-trainable parameters
+69. Total parameter calculation
+70. CNN architecture design
+Phase 6: CNN Mathematical Foundations
+71. Kernel weight initialization
+72. Bias initialization
+73. Random initialization
+74. Xavier initialization
+75. He initialization
+76. Forward propagation
+77. Prediction calculation
+78. Loss calculation
+79. Mean squared error
+80. Binary cross-entropy
+81. Categorical cross-entropy
+82. Sparse categorical cross-entropy
+83. Chain rule
+84. Gradient calculation
+85. Backpropagation
+86. Backpropagation through convolution
+87. Backpropagation through activation functions
+88. Backpropagation through pooling
+89. Backpropagation through fully connected layers
+90. Kernel weight updates
+91. Bias updates
+92. Gradient descent
+Phase 7: CNN Training and Optimization
+93. Training dataset
+94. Validation dataset
+95. Testing dataset
+96. Batch size
+97. Epochs
+98. Iterations
+99. Learning rate
+100. Batch gradient descent
+101. Stochastic gradient descent
+102. Mini-batch gradient descent
+103. Momentum
+104. AdaGrad
+105. RMSprop
+106. Adam
+107. AdamW
+108. Learning rate scheduling
+109. Learning rate warmup
+110. Gradient clipping
+111. Vanishing gradients
+112. Exploding gradients
+113. Training convergence
+Phase 8: Regularization and Generalization
+114. Overfitting
+115. Underfitting
+116. Bias-variance trade-off
+117. L1 regularization
+118. L2 regularization
+119. Weight decay
+120. Dropout
+121. Spatial dropout
+122. Batch normalization
+123. Layer normalization
+124. Group normalization
+125. Early stopping
+126. Data augmentation
+127. Image rotation
+128. Image flipping
+129. Image cropping
+130. Image translation
+131. Image scaling
+132. Color augmentation
+133. Mixup
+134. CutMix
+135. Label smoothing
+Phase 9: Advanced Convolution Techniques
+136. 1D convolution
+137. 2D convolution
+138. 3D convolution
+139. Pointwise convolution
+140. Dilated convolution
+141. Transposed convolution
+142. Depthwise convolution
+143. Depthwise separable convolution
+144. Grouped convolution
+145. Spatial separable convolution
+146. Causal convolution
+147. Deformable convolution
+148. Residual connections
+149. Skip connections
+150. Bottleneck layers
+151. Squeeze-and-excitation blocks
+152. Inception modules
+Phase 10: Popular CNN Architectures
+153. LeNet
+154. AlexNet
+155. ZFNet
+156. VGG16
+157. VGG19
+158. GoogLeNet
+159. Inception
+160. ResNet
+161. DenseNet
+162. Xception
+163. MobileNet
+164. ShuffleNet
+165. SqueezeNet
+166. EfficientNet
+167. EfficientNetV2
+168. ConvNeXt
+169. U-Net
+170. Feature Pyramid Network (FPN)
+Phase 11: Transfer Learning
+171. Pretrained models
+172. ImageNet dataset
+173. Feature extraction using pretrained models
+174. Freezing layers
+175. Unfreezing layers
+176. Fine-tuning
+177. Partial fine-tuning
+178. Full fine-tuning
+179. Differential learning rates
+180. Domain adaptation
+181. Training from scratch vs transfer learning
+Phase 12: CNN Model Evaluation
+182. Accuracy
+183. Precision
+184. Recall
+185. F1-score
+186. Confusion matrix
+187. ROC curve
+188. AUC score
+189. Top-1 accuracy
+190. Top-5 accuracy
+191. Training loss analysis
+192. Validation loss analysis
+193. Learning curves
+194. Class imbalance
+195. Class weights
+196. Focal loss
+197. Error analysis
+Phase 13: Computer Vision Applications
+198. Binary image classification
+199. Multiclass image classification
+200. Multilabel image classification
+201. Image localization
+202. Object detection
+203. Bounding boxes
+204. Intersection over Union (IoU)
+205. Non-maximum suppression (NMS)
+206. Mean average precision (mAP)
+207. R-CNN
+208. Fast R-CNN
+209. Faster R-CNN
+210. SSD
+211. YOLO
+212. RetinaNet
+213. Semantic segmentation
+214. Instance segmentation
+215. Panoptic segmentation
+216. Mask R-CNN
+217. Face detection
+218. Face recognition
+219. Image similarity
+220. Image anomaly detection
+221. Image super-resolution
+222. Image denoising
+223. Optical character recognition (OCR)
+224. Video classification
+225. Time-series classification using 1D CNN
+Phase 14: CNN Explainability
+226. Kernel visualization
+227. Feature map visualization
+228. Activation visualization
+229. Saliency maps
+230. Class activation mapping (CAM)
+231. Grad-CAM
+232. Grad-CAM++
+233. Occlusion sensitivity
+234. Integrated gradients
+235. Model prediction interpretation
+Phase 15: Practical Implementation Using NumPy
+236. Manual image representation
+237. Manual convolution operation
+238. Manual filter implementation
+239. Manual stride implementation
+240. Manual padding implementation
+241. Manual feature map generation
+242. Manual activation implementation
+243. Manual pooling implementation
+244. Manual flatten implementation
+245. Manual fully connected layer
+246. Manual forward propagation
+247. Manual loss calculation
+248. Manual backpropagation
+249. Manual kernel weight updates
+250. Complete CNN development from scratch
+Phase 16: TensorFlow and Keras Implementation
+251. Image dataset loading
+252. Image preprocessing
+253. TensorFlow data pipelines
+254. TensorFlow tensors
+255. Conv1D
+256. Conv2D
+257. Conv3D
+258. MaxPooling2D
+259. AveragePooling2D
+260. GlobalAveragePooling2D
+261. Flatten
+262. Dense
+263. Dropout
+264. BatchNormalization
+265. Sequential API
+266. Functional API
+267. Model subclassing
+268. Custom convolutional layers
+269. GradientTape
+270. Custom training loops
+271. Model compilation
+272. Model training
+273. Model validation
+274. Model evaluation
+275. Model prediction
+276. Callbacks
+277. Model checkpointing
+278. TensorBoard
+279. Hyperparameter tuning
+280. GPU acceleration
+281. Mixed precision training
+Phase 17: CNN Model Deployment
+282. Model serialization
+283. Model saving and loading
+284. Keras model format
+285. TensorFlow SavedModel
+286. TensorFlow Lite / LiteRT
+287. ONNX model format
+288. Model quantization
+289. Model pruning
+290. Knowledge distillation
+291. Model compression
+292. Inference optimization
+293. Real-time image prediction
+294. Batch inference
+295. REST API development using FastAPI
+296. Docker containerization
+297. CPU vs GPU inference
+298. Cloud deployment
+299. Model monitoring
+300. Model versioning and retraining
