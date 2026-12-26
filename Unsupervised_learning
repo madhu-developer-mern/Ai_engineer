@@ -1,0 +1,416 @@
+Phase 1: Unsupervised Learning Fundamentals
+1. Introduction to Unsupervised Learning
+2. Why Unsupervised Learning is required
+3. Supervised vs Unsupervised Learning
+4. Labelled vs Unlabelled Data
+5. How models learn without target variables
+6. Pattern Recognition
+7. Similarity and Dissimilarity
+8. Data Distribution
+9. Hidden Patterns and Structures
+10. Latent Variables
+11. Types of Unsupervised Learning
+    - Clustering
+    - Dimensionality Reduction
+    - Association Rule Learning
+    - Anomaly Detection
+    - Density Estimation
+    - Unsupervised Representation Learning
+12. Real-world applications
+13. Advantages and limitations
+Phase 2: Mathematical Foundations
+1. Scalars, Vectors and Matrices
+2. Matrix Operations
+3. Dot Product
+4. Vector Magnitude
+5. Mean, Median and Mode
+6. Variance and Standard Deviation
+7. Covariance
+8. Correlation
+9. Covariance Matrix
+10. Eigenvalues and Eigenvectors
+11. Singular Value Decomposition (SVD)
+12. Probability Distributions
+13. Gaussian Distribution
+14. Multivariate Gaussian Distribution
+15. Conditional Probability
+16. Bayes' Theorem
+17. Maximum Likelihood Estimation (MLE)
+18. Entropy
+19. Information Theory
+20. Objective Functions
+21. Optimization and Convergence
+22. Expectation-Maximization (EM)
+Phase 3: Distance and Similarity Metrics
+1. Euclidean Distance
+2. Squared Euclidean Distance
+3. Manhattan Distance
+4. Minkowski Distance
+5. Chebyshev Distance
+6. Cosine Similarity
+7. Cosine Distance
+8. Jaccard Similarity
+9. Hamming Distance
+10. Mahalanobis Distance
+11. Pearson Correlation Similarity
+12. Gower Distance
+13. Distance Matrices
+14. Pairwise Similarity
+15. Nearest Neighbors
+16. Curse of Dimensionality
+17. Selecting appropriate distance metrics
+Phase 4: Data Preprocessing and Feature Engineering
+1. Data Collection
+2. Exploratory Data Analysis (EDA)
+3. Data Cleaning
+4. Missing Value Handling
+5. Duplicate Detection
+6. Outlier Analysis
+7. Categorical Data Encoding
+8. One-Hot Encoding
+9. Ordinal Encoding
+10. Feature Scaling
+11. Standardization
+12. Min-Max Normalization
+13. Robust Scaling
+14. Log Transformation
+15. Power Transformation
+16. Feature Engineering
+17. Feature Selection without Labels
+18. Highly Correlated Feature Removal
+19. Sparse Data Handling
+20. High-Dimensional Data Handling
+21. Preprocessing Pipelines
+22. Preventing Data Leakage
+Phase 5: Clustering Algorithms
+5.1 Centroid-Based Clustering
+1. K-Means Clustering
+2. Random Centroid Initialization
+3. Cluster Assignment
+4. Centroid Calculation
+5. Within-Cluster Sum of Squares (WCSS)
+6. Inertia
+7. Convergence
+8. K-Means++
+9. Elbow Method
+10. Mini-Batch K-Means
+11. K-Medoids
+12. K-Modes
+13. K-Prototypes
+14. Bisecting K-Means
+15. Limitations of Centroid-Based Clustering
+5.2 Hierarchical Clustering
+1. Agglomerative Clustering
+2. Divisive Clustering
+3. Dendrograms
+4. Single Linkage
+5. Complete Linkage
+6. Average Linkage
+7. Ward Linkage
+8. Cluster Distance Calculation
+9. Dendrogram Cutting
+10. BIRCH Clustering
+11. Connectivity Constraints
+12. Hierarchical Clustering Limitations
+5.3 Density-Based Clustering
+1. DBSCAN
+2. Epsilon
+3. Minimum Samples
+4. Core Points
+5. Border Points
+6. Noise Points
+7. Density Reachability
+8. Density Connectivity
+9. OPTICS
+10. HDBSCAN
+11. Mean Shift Clustering
+12. Handling Arbitrarily Shaped Clusters
+13. Automatic Noise Detection
+5.4 Distribution-Based Clustering
+1. Gaussian Mixture Models (GMM)
+2. Gaussian Components
+3. Mixture Weights
+4. Expectation-Maximization Algorithm
+5. Expectation Step
+6. Maximization Step
+7. Covariance Types
+8. Hard Clustering
+9. Soft Clustering
+10. Cluster Membership Probability
+11. Bayesian Gaussian Mixture Models
+12. AIC and BIC Model Selection
+5.5 Advanced Clustering
+1. Spectral Clustering
+2. Affinity Propagation
+3. Fuzzy C-Means
+4. Graph-Based Clustering
+5. Community Detection
+6. Ensemble Clustering
+7. Subspace Clustering
+8. Consensus Clustering
+9. Online Clustering
+10. Distributed Clustering
+Phase 6: Clustering Model Evaluation
+Unlike supervised learning, we generally do not have actual target labels to calculate prediction accuracy.
+1. Internal Evaluation Metrics
+2. External Evaluation Metrics
+3. Relative Evaluation Metrics
+4. Inertia
+5. WCSS
+6. Silhouette Score
+7. Silhouette Coefficient
+8. Davies-Bouldin Index
+9. Calinski-Harabasz Index
+10. Dunn Index
+11. Adjusted Rand Index
+12. Normalized Mutual Information
+13. Adjusted Mutual Information
+14. Homogeneity
+15. Completeness
+16. V-Measure
+17. Cluster Separation
+18. Cluster Compactness
+19. Cluster Stability
+20. Bootstrap-Based Validation
+21. Hyperparameter Selection
+22. Optimal Number of Clusters
+23. Business-Level Cluster Validation
+External evaluation metrics require reference labels or known group assignments.
+Phase 7: Dimensionality Reduction
+7.1 Linear Dimensionality Reduction
+1. Introduction to Dimensionality Reduction
+2. Feature Selection vs Feature Extraction
+3. Curse of Dimensionality
+4. Principal Component Analysis (PCA)
+5. Principal Components
+6. Covariance Matrix
+7. Eigenvalues and Eigenvectors
+8. Explained Variance
+9. Explained Variance Ratio
+10. Cumulative Explained Variance
+11. PCA Reconstruction
+12. Reconstruction Error
+13. Incremental PCA
+14. Randomized PCA
+15. Sparse PCA
+16. Truncated SVD
+17. Independent Component Analysis (ICA)
+18. Non-Negative Matrix Factorization (NMF)
+19. Random Projection
+20. Factor Analysis
+7.2 Nonlinear Dimensionality Reduction
+1. Manifold Learning
+2. Kernel PCA
+3. t-SNE
+4. Perplexity
+5. UMAP
+6. Isomap
+7. Locally Linear Embedding (LLE)
+8. Multidimensional Scaling (MDS)
+9. Laplacian Eigenmaps
+10. Neighborhood Preservation
+11. Dimensionality Reduction Evaluation
+12. Information Loss
+13. Selecting appropriate dimensions
+Phase 8: Association Rule Learning
+1. Introduction to Association Rule Learning
+2. Market Basket Analysis
+3. Transactions
+4. Itemsets
+5. Frequent Itemsets
+6. Support
+7. Confidence
+8. Lift
+9. Conviction
+10. Leverage
+11. Association Rules
+12. Apriori Algorithm
+13. Candidate Generation
+14. Candidate Pruning
+15. FP-Growth Algorithm
+16. FP-Tree
+17. ECLAT Algorithm
+18. Sequential Pattern Mining
+19. Rule Filtering
+20. Rule Evaluation
+21. Redundant Rule Removal
+22. Large-Scale Association Mining
+23. Product Recommendation using Association Rules
+Phase 9: Anomaly Detection
+9.1 Fundamentals
+1. Introduction to Anomaly Detection
+2. Outlier vs Anomaly
+3. Point Anomalies
+4. Contextual Anomalies
+5. Collective Anomalies
+6. Novelty Detection
+7. Anomaly Scores
+8. Contamination Rate
+9. Threshold Selection
+9.2 Statistical Methods
+1. Z-Score
+2. Modified Z-Score
+3. Interquartile Range (IQR)
+4. Median Absolute Deviation (MAD)
+5. Percentile-Based Detection
+6. Gaussian Distribution-Based Detection
+7. Mahalanobis Distance
+8. Multivariate Outlier Detection
+9.3 Machine Learning Methods
+1. Isolation Forest
+2. Local Outlier Factor (LOF)
+3. One-Class SVM
+4. Elliptic Envelope
+5. DBSCAN-Based Anomaly Detection
+6. KNN-Based Anomaly Detection
+7. PCA-Based Anomaly Detection
+8. Histogram-Based Outlier Score (HBOS)
+9. Cluster-Based Outlier Detection (CBLOF)
+10. Gaussian Mixture-Based Anomaly Detection
+11. Ensemble Anomaly Detection
+12. Online Anomaly Detection
+13. Multivariate Anomaly Detection
+14. Time-Series Anomaly Detection
+15. Seasonal Anomaly Detection
+16. Real-Time Anomaly Detection
+9.4 Anomaly Detection Evaluation
+1. False Positives
+2. False Negatives
+3. Precision
+4. Recall
+5. F1-Score
+6. ROC-AUC
+7. Precision-Recall AUC
+8. Precision@K
+9. Detection Delay
+10. Threshold Optimization
+11. Synthetic Anomaly Generation
+12. Domain Expert Validation
+13. Alert Fatigue Management
+Where actual anomaly labels are unavailable, we need alternative validation approaches such as domain expert review and controlled anomaly injection.
+Phase 10: Density Estimation
+1. Probability Density Functions
+2. Parametric Density Estimation
+3. Nonparametric Density Estimation
+4. Histogram-Based Density Estimation
+5. Kernel Density Estimation (KDE)
+6. Gaussian Kernel
+7. Bandwidth Selection
+8. KNN Density Estimation
+9. Gaussian Mixture Density Estimation
+10. Multivariate Density Estimation
+11. Log-Likelihood
+12. Density-Based Anomaly Detection
+13. Probability-Based Scoring
+Phase 11: Unsupervised Recommendation Systems
+1. User-Item Interaction Matrix
+2. Sparse Matrices
+3. User Similarity
+4. Item Similarity
+5. User-Based Collaborative Filtering
+6. Item-Based Collaborative Filtering
+7. Matrix Factorization
+8. Singular Value Decomposition
+9. Non-Negative Matrix Factorization
+10. Alternating Least Squares (ALS)
+11. Latent Factors
+12. Implicit Feedback
+13. Clustering-Based Recommendations
+14. Association Rule-Based Recommendations
+15. Content Similarity
+16. Cold Start Problem
+17. Candidate Generation
+18. Top-K Recommendations
+19. Precision@K
+20. Recall@K
+21. NDCG
+22. Mean Average Precision
+23. Recommendation Coverage
+24. Diversity and Novelty
+Some recommendation methods also use supervised or self-supervised objectives. Here, we focus on techniques that learn patterns from interactions and similarities without explicit class labels.
+Phase 12: Unsupervised Natural Language Processing
+1. Text Preprocessing
+2. Tokenization
+3. Bag of Words
+4. TF-IDF
+5. Document-Term Matrix
+6. Document Similarity
+7. Document Clustering
+8. Topic Modeling
+9. Latent Semantic Analysis (LSA)
+10. Latent Dirichlet Allocation (LDA)
+11. Non-Negative Matrix Factorization
+12. Probabilistic Latent Semantic Analysis
+13. Topic Extraction
+14. Topic Coherence
+15. Duplicate Document Detection
+16. Semantic Search using Embeddings
+17. Customer Feedback Clustering
+Phase 13: Unsupervised Deep Learning (Later)
+We can cover this phase after completing ANN, CNN and other Deep Learning foundations.
+1. Representation Learning
+2. Latent Space
+3. Autoencoders
+4. Encoder Networks
+5. Decoder Networks
+6. Bottleneck Layers
+7. Reconstruction Loss
+8. Sparse Autoencoders
+9. Denoising Autoencoders
+10. Variational Autoencoders (VAE)
+11. Convolutional Autoencoders
+12. Self-Organizing Maps (SOM)
+13. Deep Embedded Clustering
+14. Deep Anomaly Detection
+15. Restricted Boltzmann Machines
+16. Generative Adversarial Networks (GANs)
+17. Self-Supervised Representation Learning
+18. Contrastive Learning
+Self-supervised learning is a closely related but distinct learning paradigm.
+Phase 14: Model Development and Optimization
+1. Business Problem Definition
+2. Dataset Selection
+3. Feature Pipeline Development
+4. Baseline Model Development
+5. Algorithm Selection
+6. Model Training
+7. Hyperparameter Tuning
+8. Grid Search
+9. Random Search
+10. Bayesian Optimization
+11. Algorithm Comparison
+12. Unsupervised Validation Strategies
+13. Temporal Validation
+14. Model Stability Testing
+15. Sensitivity Analysis
+16. Robustness Testing
+17. Model Interpretability
+18. Cluster Profiling
+19. Feature Contribution Analysis
+20. Model Serialization
+21. Pickle
+22. Joblib
+23. Model Versioning
+24. Experiment Tracking
+25. Reproducibility
+Phase 15: Large-Scale Unsupervised Learning
+1. Memory Management
+2. Computational Complexity
+3. Vectorized Operations
+4. Sparse Matrix Optimization
+5. Batch Processing
+6. Incremental Learning
+7. Online Learning
+8. Distributed Machine Learning
+9. Apache Spark MLlib
+10. Dask
+11. GPU-Accelerated ML
+12. Approximate Nearest Neighbor Search
+13. FAISS
+14. HNSW
+15. Vector Indexing
+16. Parallel Processing
+17. Large-Scale Data Pipelines
+18. Training with Millions of Records
+19. Inference Optimization
+20. Cost Optimization
