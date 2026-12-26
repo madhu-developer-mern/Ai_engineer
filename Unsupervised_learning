@@ -423,3 +423,148 @@ Unsupervised	K-Means, DBSCAN, PCA, GMM, Apriori	Autoencoders, VAE, GANs, Deep Cl
 Semi-Supervised	Label Propagation, Label Spreading, Self-Training	FixMatch, MixMatch, Mean Teacher
 Self-Supervised	Classical matrix factorization with self-generated reconstruction targets	BERT, GPT pretraining, SimCLR, MAE
 Reinforcement	Q-Learning, SARSA, Monte Carlo, Tabular TD Learning	DQN, Deep PPO, A3C, DDPG, SAC
+
+
+
+Algorithms we used in ML
+
+1. Clustering Algorithms
+Used to group similar data points without predefined labels.
+No.	Algorithm	Purpose
+1	K-Means	Group data into K clusters
+2	K-Means++	Improve centroid initialization
+3	Mini-Batch K-Means	Cluster large datasets efficiently
+4	K-Medoids	Clustering using actual data points as centres
+5	K-Modes	Cluster categorical data
+6	K-Prototypes	Cluster numerical and categorical data
+7	Agglomerative Clustering	Bottom-up hierarchical clustering
+8	Divisive Clustering	Top-down hierarchical clustering
+9	DBSCAN	Density-based clustering and noise detection
+10	HDBSCAN	Hierarchical density-based clustering
+11	OPTICS	Discover clusters with varying densities
+12	Gaussian Mixture Model (GMM)	Probability-based clustering
+13	Bayesian Gaussian Mixture	Probabilistic mixture modeling
+14	Mean Shift	Discover clusters using density peaks
+15	Spectral Clustering	Discover complex cluster structures
+16	Affinity Propagation	Discover representative data points
+17	BIRCH	Efficient large-scale clustering
+18	Fuzzy C-Means	Allow data points to belong to multiple clusters
+19	Bisecting K-Means	Hierarchical partitioning using K-Means
+Applications: Customer segmentation, device grouping, document clustering and behavioural analysis.
+2. Dimensionality Reduction Algorithms
+Used to reduce the number of features while retaining important information.
+No.	Algorithm	Purpose
+1	Principal Component Analysis (PCA)	Reduce dimensions by preserving variance
+2	Incremental PCA	PCA for large datasets
+3	Kernel PCA	Nonlinear dimensionality reduction
+4	Sparse PCA	Generate sparse principal components
+5	Singular Value Decomposition (SVD)	Matrix decomposition
+6	Truncated SVD	Reduce dimensions of large sparse matrices
+7	Independent Component Analysis (ICA)	Extract statistically independent components
+8	Non-Negative Matrix Factorization (NMF)	Discover non-negative latent features
+9	t-SNE	Visualize high-dimensional data
+10	UMAP	Nonlinear dimensionality reduction
+11	Isomap	Manifold learning
+12	Locally Linear Embedding (LLE)	Preserve local relationships
+13	Multidimensional Scaling (MDS)	Preserve pairwise dissimilarities
+14	Factor Analysis	Discover underlying latent factors
+15	Random Projection	Efficient dimensionality reduction
+16	Laplacian Eigenmaps	Graph-based dimensionality reduction
+Applications: Feature extraction, data compression, noise reduction and preprocessing.
+3. Association Rule Learning Algorithms
+Used to discover relationships between frequently occurring items.
+No.	Algorithm	Purpose
+1	Apriori	Discover frequent itemsets
+2	FP-Growth	Efficient frequent pattern discovery
+3	ECLAT	Discover frequent itemsets using transaction intersections
+4	PrefixSpan	Sequential pattern mining
+5	SPADE	Discover frequent sequential patterns
+Applications: Market basket analysis, product bundling, frequently bought together and purchasing behaviour analysis.
+4. Anomaly Detection Algorithms
+Used to identify unusual data points or abnormal patterns.
+No.	Algorithm	Purpose
+1	Isolation Forest	Identify easily isolated observations
+2	Local Outlier Factor (LOF)	Identify local density abnormalities
+3	One-Class SVM	Learn a boundary around typical data
+4	Elliptic Envelope	Detect outliers using robust covariance
+5	DBSCAN	Identify density-based noise points
+6	KNN-Based Anomaly Detection	Detect distant observations
+7	PCA-Based Anomaly Detection	Detect high reconstruction errors
+8	HBOS	Histogram-based anomaly detection
+9	CBLOF	Cluster-based outlier detection
+10	COPOD	Copula-based outlier detection
+11	ECOD	Empirical cumulative distribution-based detection
+12	GMM-Based Anomaly Detection	Detect low-probability observations
+13	Robust Covariance	Detect multivariate outliers
+We will also learn statistical anomaly detection methods such as Z-Score, IQR, MAD and Mahalanobis Distance.
+
+Applications: Fraud detection, IoT sensor anomalies, equipment failure detection and cybersecurity.
+5. Density Estimation Algorithms
+Used to understand the underlying probability distribution of data.
+No.	Algorithm	Purpose
+1	Kernel Density Estimation (KDE)	Estimate probability density
+2	Gaussian Mixture Model	Model complex data distributions
+3	KNN Density Estimation	Estimate local data density
+4	Histogram Density Estimation	Estimate density using frequency bins
+5	Bayesian Gaussian Mixture	Estimate probabilistic mixture distributions
+Applications: Probability modeling, anomaly detection and understanding data distributions.
+6. Recommendation System Algorithms
+Used to discover relationships between users and products, particularly from interaction data.
+No.	Algorithm	Purpose
+1	User-Based Collaborative Filtering	Discover similar users
+2	Item-Based Collaborative Filtering	Discover similar products
+3	Matrix Factorization	Discover latent user and product factors
+4	Singular Value Decomposition	Extract latent relationships
+5	Non-Negative Matrix Factorization	Learn latent factors
+6	Alternating Least Squares (ALS)	Learn user-product representations
+7	Clustering-Based Recommendation	Recommend based on similar groups
+8	Association Rule-Based Recommendation	Recommend related products
+Recommendation systems are a broader application area and can also use supervised and self-supervised techniques.
+7. Topic Modeling Algorithms
+Used to discover hidden topics from unlabelled text documents.
+No.	Algorithm	Purpose
+1	Latent Semantic Analysis (LSA)	Discover hidden semantic relationships
+2	Latent Dirichlet Allocation (LDA)	Discover document topics
+3	Probabilistic Latent Semantic Analysis (pLSA)	Probability-based topic modeling
+4	Non-Negative Matrix Factorization	Extract document topics
+5	Hierarchical Dirichlet Process (HDP)	Discover topics without a fixed topic count
+Applications: Support ticket grouping, document analysis, customer feedback analysis and news categorization.
+8. Advanced Unsupervised Learning Algorithms
+No.	Algorithm	Purpose
+1	Hidden Markov Model (HMM)	Discover hidden states in sequential data
+2	Dirichlet Process Mixture Model	Discover mixtures without fixing component count
+3	Time-Series K-Means	Cluster time-series data
+4	K-Shape	Shape-based time-series clustering
+5	Graph-Based Clustering	Discover connected groups
+6	Louvain Algorithm	Graph community detection
+7	Leiden Algorithm	Graph community detection
+8	Change Point Detection	Discover changes in data behaviour
+Algorithms we must learn in great detail
+We should prioritize the following before learning every specialized algorithm.
+Learning order	Algorithm	Category	Priority
+1	K-Means	Clustering	Essential
+2	K-Means++	Clustering	Essential
+3	Hierarchical Clustering	Clustering	Essential
+4	DBSCAN	Clustering	Essential
+5	HDBSCAN	Clustering	High
+6	GMM	Clustering	Essential
+7	Mini-Batch K-Means	Clustering	High
+8	PCA	Dimensionality Reduction	Essential
+9	SVD	Dimensionality Reduction	Essential
+10	NMF	Dimensionality Reduction	High
+11	t-SNE	Dimensionality Reduction	High
+12	UMAP	Dimensionality Reduction	High
+13	Apriori	Association Rules	Essential
+14	FP-Growth	Association Rules	Essential
+15	ECLAT	Association Rules	High
+16	Isolation Forest	Anomaly Detection	Essential
+17	LOF	Anomaly Detection	Essential
+18	One-Class SVM	Anomaly Detection	Essential
+19	KDE	Density Estimation	Essential
+20	Collaborative Filtering	Recommendation	Essential
+21	Matrix Factorization	Recommendation	Essential
+22	ALS	Recommendation	High
+23	LSA	Topic Modeling	High
+24	LDA	Topic Modeling	Essential
+25	HMM	Sequential Learning	Advanced
+
