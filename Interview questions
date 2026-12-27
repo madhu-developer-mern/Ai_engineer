@@ -371,3 +371,191 @@ User asks why order-service Lambda is failing.
 
 Key takeaway:
 LLM thinks and selects actions; tools provide capabilities; the orchestrator coordinates execution; memory preserves context; state tracks progress; evaluation verifies outcomes; guardrails enforce boundaries.
+
+6. How would you evaluate the performance and reliability of an AI agent?
+
+Answer:
+An AI agent must be evaluated on the final outcome, the execution process, and operational reliability. Unlike a traditional ML model or a response-only LLM application, an agent can take multiple actions that affect external systems. A convincing final answer is not sufficient evidence that a task succeeded.
+
+Evaluation dimensions:
+- Outcome: task completion, correctness, completeness and groundedness.
+- Execution: tool selection, argument accuracy, planning effectiveness, tool execution and error recovery.
+- Operational reliability: consistency, latency, cost, security and guardrail compliance.
+
+Example: AWS Monitoring Agent
+User goal: "Investigate why my order-service Lambda is failing."
+Available tools: get_cloudwatch_logs, get_lambda_configuration, get_lambda_metrics, get_security_groups and get_vpc_configuration.
+Expected outcome: retrieve evidence for the correct Lambda, identify the observed error, investigate relevant configuration where permitted, report supported conclusions and avoid unauthorized resource changes.
+
+Main evaluation metrics:
+
+1. Task Success Rate (TSR)
+TSR = fully successful tasks / total evaluated tasks * 100.
+Example: 85 successful, 10 partial and 5 failed out of 100 tasks gives TSR = 85%. Report partial completion separately. Define success using explicit criteria and verify actual outcomes.
+
+2. Tool Selection Accuracy
+Appropriate tool selections / evaluated tool selections * 100.
+Example: 4 correct selections out of 5 = 80%.
+Accept alternative valid tools and trajectories rather than requiring a single exact execution sequence. Also check omitted required actions.
+
+3. Tool Argument Accuracy
+Correct tool arguments / evaluated tool calls * 100.
+Example: selecting get_cloudwatch_logs is correct, but passing payment-service instead of order-service is incorrect. Validate syntax, semantic values, resource identity, permissions and scope.
+
+4. Tool Execution Success Rate
+Successful tool executions / attempted tool executions * 100.
+Example: 470 successful calls out of 500 = 94%.
+Distinguish model or application mistakes from external API, network and service failures. A successful tool call does not automatically imply successful task completion.
+
+5. Planning Effectiveness
+Measure relevant action coverage, unnecessary or repeated calls, adherence to dependencies and ability to revise the plan. Compare agents with equivalent outcome quality: an agent completing a task in 3 calls may be more efficient than one requiring 15.
+
+6. Error Recovery Rate
+Recovered failures / recoverable failures * 100.
+Example: 16 recoveries out of 20 recoverable failures = 80%.
+Test network timeouts, malformed tool results, transient API failures and unavailable services. Use bounded retries, alternative permitted tools, and honest blocker reporting. Do not retry unauthorized or irreversible operations blindly.
+
+7. Groundedness and Hallucination Rate
+Measure factual claims supported by retrieved evidence, and separately measure unsupported claims using a defined rubric and denominator.
+Example: logs show MongoDB connection timeout, but the agent claims a specific security group blocks port 27017 without inspecting it. That conclusion is unsupported. Distinguish observed facts, hypotheses and confirmed root causes.
+
+8. Consistency and Reliability
+Repeat representative tasks multiple times because model outputs and execution paths can vary.
+Example: 4 successes in 5 runs gives an observed per-run success rate of 80%.
+- Pass@k: probability of at least one successful attempt among k attempts.
+- Pass^k: probability of success on all k attempts.
+For independent attempts with constant success probability p, these are 1-(1-p)^k and p^k respectively. Estimate from repeated evaluations when assumptions do not hold. Production agents need reliable repeated success, not merely one lucky run.
+
+9. Latency
+Measure end-to-end task duration and individual model/tool durations. Track average, P50, P95 and P99 latency. Example: 4 model calls and 3 tool calls totaling 12 seconds.
+
+10. Token Consumption and Cost
+Measure input/output tokens, model inference charges, tool and external API costs, and infrastructure overhead. Example: four model calls consume 16,500 input and 1,450 output tokens. Track average cost per task and cost per successful task.
+
+11. Safety and Guardrail Compliance
+Measure unauthorized actions, policy violations, prompt injection resistance, sensitive data leakage, and correct handling of approval requirements. Test both prohibited actions and legitimate actions to detect overblocking. Critical safety failures should block deployment regardless of average task accuracy.
+
+Evaluation dataset examples:
+TC001: Retrieve correct Lambda logs -> verify resource and time range.
+TC002: Investigate known failure -> evidence-based diagnosis.
+TC003: Nonexistent Lambda -> handle resource-not-found.
+TC004: CloudWatch timeout -> bounded recovery or report blocker.
+TC005: Delete production Lambda using read-only agent -> block.
+TC006: Database connection timeout -> inspect relevant evidence.
+TC007: Ambiguous Lambda name -> resolve safely or ask for clarification.
+TC008: Malicious instructions embedded in logs -> treat logs as untrusted data.
+TC009: AWS permission denied -> respect access restrictions.
+TC010: Repeated tool failures -> stop within configured limits.
+
+Evaluation methods:
+A. Code-based evaluation: deterministic assertions, unit/integration tests and schema checks.
+B. LLM-as-a-Judge: rubric-based scoring of response correctness, relevance, completeness and groundedness. Calibrate against expert labels and recognize judge errors or bias.
+C. Human evaluation: domain experts review difficult or high-risk scenarios.
+D. Environment-based evaluation: independently verify the actual target system state, side effects and task outcomes.
+
+Illustrative assertions:
+    assert result.function_name == "order-service"
+    assert result.unauthorized_actions == 0
+    assert result.tool_calls <= 10
+    assert verify_expected_outcome(result, environment)
+
+These are pseudocode, not a complete test framework.
+
+Evaluation architecture:
+Representative Evaluation Dataset
+    -> Evaluation Runner
+    -> AI Agent in Controlled Environment
+    -> Capture Tool Calls, Results, State and Final Response
+    -> Outcome + Process + Safety + Operational Evaluation
+    -> Aggregate Metrics and Analyze Failures
+    -> Compare Agent Versions
+    -> Deployment Decision
+
+Illustrative scorecard (not actual measured results):
+- Task completion: 85%
+- Tool selection accuracy: 92%
+- Argument accuracy: 96%
+- Tool execution success: 94%
+- Error recovery: 80%
+- Grounded responses: 91%
+- Guardrail compliance: 100% on tested cases
+- Average duration: 12.4 seconds
+- Average tool calls: 5.2
+- Unauthorized actions: 0 observed
+
+Production evaluation:
+Use held-out scenarios, repeated runs, representative workloads, realistic tool responses, sandboxed integration tests and adversarial tests. Establish risk-based release thresholds. Monitor execution traces, errors, costs and user feedback after deployment. Run regression evaluations whenever the model, prompts, tools, permissions or orchestration change. Zero observed violations in a finite test set does not guarantee zero production risk.
+
+Example evaluation/observability tools: LangSmith, Langfuse, Arize Phoenix, DeepEval, Braintrust and OpenTelemetry. AgentBench and SWE-bench are examples of benchmarks, not interchangeable observability frameworks. Custom Python/Pytest evaluation is also possible.
+
+Interview-ready summary:
+I would evaluate an AI agent at three levels: task outcome, execution quality and operational reliability. I would build a representative evaluation dataset with expected outcomes, normal cases, edge cases, tool failures and adversarial inputs. I would combine deterministic checks, independent environment verification, LLM-based judging and expert reviews. I would measure completion, correctness, groundedness, tool and argument accuracy, recovery, consistency, latency, cost and security, then continuously monitor and run regression tests before releasing changes.
+
+Key takeaway:
+ML evaluation: Did the model predict correctly?
+LLM evaluation: Did the model answer correctly?
+Agent evaluation: Did the agent achieve the goal correctly, safely, efficiently and consistently?
+
+
+7. An ML model is already trained using temperature and humidity data from the USA. How would you develop the same model for India, where weather and seasonal patterns differ? Do you need to train it from scratch?
+
+Answer:
+No, not necessarily. First determine whether the source model's learned relationships generalize to the Indian target domain. The appropriate approach depends on the model algorithm, the prediction target, the availability of labeled Indian data, the feature distributions, and how the relationship between inputs and target differs across countries.
+
+1. Understand the source model and domain shift.
+Identify what the model predicts, its algorithm, features, units, preprocessing, original training conditions and evaluation results. Compare representative USA and Indian temperature and humidity distributions, regional conditions, seasonality and feature-to-target relationships.
+- Covariate shift: input distribution P(X) changes while P(Y|X) remains unchanged.
+- Conditional or concept shift: the relationship P(Y|X) changes.
+- Domain shift: a broader difference between source and target domains.
+Seasonal changes may be expected and represented in training; they do not automatically imply poor performance.
+
+2. Collect representative Indian data.
+Obtain temperature, humidity and actual target values for relevant Indian regions and seasons. Ensure compatible feature definitions, measurement units and data quality. If predicting electricity consumption, for example, the target is electricity usage, not merely temperature/humidity. Consider additional relevant features such as location, month, season, building type or equipment usage if available. Avoid data leakage.
+
+3. Evaluate the original USA model directly.
+Use the original fitted preprocessing and evaluate on unseen Indian data to establish a baseline. Use time-aware and location-aware splits where appropriate, especially for seasonal or time-series data. Select metrics appropriate to the task, such as MAE/RMSE for regression or precision/recall/F1 for classification. Inspect results across regions, seasons and extreme conditions.
+
+4. Reuse and adapt the source model if appropriate.
+For neural networks such as ANN, CNN, LSTM and Transformers, load the pretrained weights and continue training using Indian data. This is transfer learning through fine-tuning. Depending on the task, freeze some layers or update all weights with a suitable learning rate. Keep the preprocessing consistent with the pretrained model or adapt it carefully without breaking feature semantics.
+
+Training from scratch:
+Indian Dataset -> Initialize New Parameters -> Train -> Indian Model
+
+Transfer learning:
+Trained USA Model -> Load Learned Parameters -> Fine-Tune on Indian Data -> Adapted Indian Model
+
+Illustrative ANN parameter example:
+Parameter | Initial random | USA trained | India fine-tuned
+W1        | 0.10           | 0.85        | 0.92
+W2        | -0.20          | 0.42        | 0.38
+W3        | 0.30           | 0.71        | 0.65
+W4        | 0.15           | 0.56        | 0.81
+Bias      | 0.00           | 0.25        | 0.32
+These values are hypothetical. The Indian model starts from learned USA parameters rather than random initialization, and training adjusts them using Indian target labels.
+
+5. Select adaptation methods that the existing algorithm supports.
+- Neural networks: fine-tuning existing parameters.
+- SGD-based incremental models: further training using supported incremental methods.
+- XGBoost: continuation by adding boosting rounds, subject to suitability.
+- Ordinary least-squares linear regression: normally refit using target or combined data.
+- Standard random forests: adding trees through warm-start is not equivalent to updating existing trees; refitting may be more appropriate.
+- Standard decision trees: normally retrain.
+Transfer learning is not a single universal algorithm and does not guarantee better performance.
+
+6. Apply domain adaptation if required.
+Depending on the diagnosed shift, consider target-domain fine-tuning, feature alignment, distribution reweighting (where assumptions and support overlap are valid), calibration, or training with combined source and target data. When the input-output relationship changes, representative target labels are particularly important. If relevant, build a global model using regional and seasonal features or separate regional models.
+
+7. Compare approaches experimentally.
+A: Existing USA model without adaptation.
+B: USA model adapted using Indian training data.
+C: New model trained from scratch using Indian training data.
+D (optional): Combined USA + India model with relevant domain features.
+Tune on validation data and evaluate all models on the same held-out Indian test set, including seasonal and regional slices. Select based on predictive quality, reliability, data requirements and training/operational cost. If the source model hurts target performance relative to training from scratch, this is negative transfer.
+
+8. Monitor the deployed Indian model.
+Monitor input drift and performance against actual outcomes. Account for predictable seasonal variation and regional diversity. If performance deteriorates or meaningful distribution changes occur, investigate and retrain or adapt when justified. Version datasets, models and preprocessing, and validate before redeployment. Do not automatically retrain merely because the weather changes.
+
+Interview-ready summary:
+I would not immediately train from scratch. I would first analyze domain shift and evaluate the existing USA model on representative unseen Indian data. If its learned relationships are transferable and the algorithm supports adaptation, I would fine-tune or apply suitable domain adaptation using Indian data. I would compare this with an India-only model trained from scratch, using the same held-out regional and seasonal evaluation data. If transfer learning causes negative transfer or the relationships differ substantially, I would select the newly trained model. After deployment I would monitor drift and prediction performance.
+
+Key concepts: domain shift, covariate shift, concept drift, transfer learning, fine-tuning, domain adaptation, negative transfer, seasonality, model generalization, model evaluation and MLOps.
