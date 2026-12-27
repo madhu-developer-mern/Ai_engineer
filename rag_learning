@@ -183,3 +183,59 @@ Production:
 Use the tokenizer compatible with the embedding model when enforcing its input limit. The generation model may have a different tokenizer and context budget. Reserve space for special tokens and prompts as applicable. A 512-token chunk size is only an example, not a universal optimum. Choose size and overlap based on retrieval evaluation. Byte/subword boundaries can split words and even Unicode characters in some tokenizers; use boundary-aware splitting or safe decoding. Token-based splitting is deterministic for a fixed tokenizer and configuration and requires no new model training. It controls length but does not inherently preserve sentence meaning.
 
 Next lesson: Chunk overlap and sliding window algorithm.
+
+7. CHUNK OVERLAP AND SLIDING WINDOW
+-----------------------------------
+Status: Basic algorithm covered; coding and retrieval experiments deferred.
+
+Purpose: Fixed-size chunks can split sentences and related facts. Overlap repeats some source tokens in consecutive chunks to help preserve context. Sliding window is the algorithm that advances a fixed-size window by a configurable stride.
+
+Parameters:
+N = total source tokens
+S = chunk/window size
+O = overlap, with 0 <= O < S and S > 0
+D = stride = S - O
+
+Example using our previous illustrative 22-token document:
+1 The, 2 tracker, 3 monitors, 4 temperature, 5 and,
+6 humidity, 7 ., 8 The, 9 device, 10 sends,
+11 data, 12 to, 13 the, 14 cloud, 15 .,
+16 The, 17 battery, 18 supports, 19 continuous, 20 shipment,
+21 monitoring, 22 .
+
+Configuration: S = 5, O = 2, D = 3.
+The window moves 3 token positions after each chunk; adjacent chunks share 2 tokens.
+Start(i) = 1 + (i-1)*D
+End(i) = min(Start(i)+S-1, N)
+
+Stop as soon as a chunk reaches the end of the document (no redundant trailing windows).
+For N > 0, chunk count = 1 + ceil(max(0,N-S)/D).
+For an empty document, chunk count = 0.
+Example: 1 + ceil((22-5)/3) = 7.
+
+Generated chunks (boundary spaces omitted for readability):
+1: 1-5   | The tracker monitors temperature and
+2: 4-8   | temperature and humidity. The
+3: 7-11  | . The device sends data
+4: 10-14 | sends data to the cloud
+5: 13-17 | the cloud. The battery
+6: 16-20 | The battery supports continuous shipment
+7: 19-22 | continuous shipment monitoring.
+
+Consecutive overlap positions: 4-5, 7-8, 10-11, 13-14, 16-17, 19-20.
+Total indexed token occurrences = 6*5+4 = 34 (22 original + 12 repeated).
+Compared with no overlap (5 chunks, 22 token occurrences), this produces 7 chunks and about 54.5% more indexed token occurrences. This does not imply the same percentage increase in all system costs.
+
+Internal algorithm:
+Start at token position 1.
+Extract up to S tokens.
+Save the chunk and source metadata (including start/end offsets).
+If the end of the document is reached, stop.
+Otherwise advance by D = S-O and repeat.
+
+Benefits: maintains more local context, reduces boundary-related information loss, predictable.
+Limitations: more chunks, duplicated context, indexing work and possible redundant retrieval; no semantic understanding. Overlap improves continuity but does not guarantee a complete fact. In this example, chunk 2 joins temperature and humidity, but still lacks the full subject and verb. A larger window of 7 tokens would preserve the first complete sentence in this illustrative tokenizer.
+
+Production guidance: combine a measured chunk size with a tested overlap. For example, S=500 and O=100 yields stride=400 and 20% overlap; this is a starting configuration, not a universal optimum. Check the embedding model token limit, evaluate retrieval quality and cost, and deduplicate or merge overlapping retrieved passages where appropriate. Sliding windows may also operate on words or characters.
+
+Next lesson: Recursive chunking.
