@@ -1,0 +1,213 @@
+Phase 1: RAG Fundamentals
+1. Introduction to LLMs
+2. Limitations of LLMs
+3. Hallucinations in LLMs
+4. Why RAG was introduced
+5. What is Retrieval-Augmented Generation?
+6. Retrieval, Augmentation and Generation
+7. End-to-end RAG workflow
+8. RAG vs Fine-tuning
+9. RAG vs Prompt Engineering
+10. Parametric vs Non-parametric knowledge
+Phase 2: Document Processing
+11. Data sources
+12. Structured and unstructured data
+13. Document loading
+14. Document parsing
+15. Text extraction
+16. Optical Character Recognition (OCR)
+17. Text cleaning
+18. Text preprocessing
+19. Metadata extraction
+20. Document indexing pipeline
+Phase 3: Chunking
+21. What is chunking?
+22. Why chunking is required
+23. Tokenization
+24. Chunk size
+25. Chunk overlap
+26. Fixed-size chunking
+27. Sentence-based chunking
+28. Paragraph-based chunking
+29. Recursive chunking
+30. Semantic chunking
+31. Hierarchical chunking
+32. Document structure-aware chunking
+33. Chunking optimization
+Phase 4: Embeddings
+34. What are embeddings?
+35. Why embeddings are required
+36. Words to numerical vectors
+37. Word embeddings
+38. Word2Vec
+39. GloVe
+40. Sentence embeddings
+41. Document embeddings
+42. Contextual embeddings
+43. Transformer-based embeddings
+44. Embedding dimensions
+45. Dense embeddings
+46. Sparse embeddings
+47. Embedding models
+48. Embedding normalization
+49. Semantic similarity
+Phase 5: Mathematical Foundations
+50. Scalars, vectors and matrices
+51. Vector space
+52. Vector magnitude
+53. Dot product
+54. Cosine similarity
+55. Euclidean distance
+56. Manhattan distance
+57. Similarity vs distance
+58. High-dimensional vector spaces
+59. Nearest neighbour search
+Phase 6: Vector Databases
+60. What is a vector database?
+61. Traditional database vs vector database
+62. Vector storage
+63. Vector indexing
+64. Metadata storage
+65. Exact nearest neighbour search (KNN)
+66. Approximate nearest neighbour search (ANN)
+67. HNSW indexing
+68. IVF indexing
+69. Product Quantization (PQ)
+70. FAISS
+71. ChromaDB
+72. Pinecone
+73. Qdrant
+74. Weaviate
+75. PostgreSQL with pgvector
+76. Vector database selection
+Phase 7: Retrieval Techniques
+77. What is information retrieval?
+78. Keyword search
+79. Inverted indexing
+80. TF-IDF
+81. BM25
+82. Semantic search
+83. Dense retrieval
+84. Sparse retrieval
+85. Hybrid search
+86. Top-K retrieval
+87. Similarity threshold
+88. Metadata filtering
+89. Query expansion
+90. Query rewriting
+91. Multi-query retrieval
+92. Maximum Marginal Relevance (MMR)
+93. Reciprocal Rank Fusion (RRF)
+94. Reranking
+95. Bi-encoder vs Cross-encoder
+Phase 8: Augmentation and Generation
+96. Context construction
+97. Context window
+98. Token limits
+99. Context compression
+100. Prompt engineering
+101. System prompts
+102. Context injection
+103. Context ordering
+104. LLM integration
+105. Temperature
+106. Top-K and Top-P sampling
+107. Response generation
+108. Structured output
+109. Source citations
+110. Hallucination reduction
+111. Answer grounding
+Phase 9: RAG Architectures
+112. Naive RAG
+113. Advanced RAG
+114. Modular RAG
+115. Conversational RAG
+116. Multi-turn RAG
+117. Hierarchical RAG
+118. Agentic RAG
+119. Graph RAG
+120. Knowledge Graph-based RAG
+121. Corrective RAG (CRAG)
+122. Self-RAG
+123. Adaptive RAG
+124. Fusion RAG
+125. Retrieval-Augmented Generation with Hypothetical Document Embeddings (HyDE)
+126. Multimodal RAG
+127. SQL-based RAG
+128. Multi-agent RAG
+129. Long-context RAG
+Phase 10: RAG Evaluation
+130. Retrieval evaluation
+131. Generation evaluation
+132. Precision
+133. Recall
+134. Precision@K
+135. Recall@K
+136. Mean Reciprocal Rank (MRR)
+137. Normalized Discounted Cumulative Gain (NDCG)
+138. Context precision
+139. Context recall
+140. Context relevance
+141. Answer relevance
+142. Faithfulness
+143. Groundedness
+144. Answer correctness
+145. Hallucination detection
+146. RAGAS evaluation
+147. LLM-as-a-Judge
+148. Human evaluation
+149. Performance benchmarking
+Phase 11: RAG Development Frameworks
+150. LangChain
+151. LlamaIndex
+152. LangGraph
+153. Haystack
+154. Hugging Face Transformers
+155. Sentence Transformers
+156. Embedding APIs
+157. Local LLM integration
+158. Ollama
+159. RAG development without frameworks
+Phase 12: Production-Level RAG
+160. Production RAG architecture
+161. Document ingestion pipeline
+162. Asynchronous document processing
+163. Incremental indexing
+164. Document versioning
+165. Duplicate document detection
+166. Embedding caching
+167. Semantic caching
+168. Conversation memory
+169. Multi-tenant architecture
+170. Role-Based Access Control (RBAC)
+171. Document-level permissions
+172. Prompt injection prevention
+173. Data leakage prevention
+174. Sensitive data handling
+175. RAG guardrails
+176. Monitoring and observability
+177. Logging and tracing
+178. Latency optimization
+179. Cost optimization
+180. Horizontal scaling
+181. Load balancing
+182. Model fallback mechanisms
+183. Docker deployment
+184. Kubernetes deployment
+185. AWS deployment
+186. Azure deployment
+187. CI/CD pipelines
+Phase 13: End-to-End Practical Project
+188. Enterprise RAG system design
+189. Multiple document format ingestion
+190. Document processing pipeline
+191. Chunking implementation
+192. Embedding generation
+193. Vector database integration
+194. Hybrid retrieval implementation
+195. Reranking implementation
+196. LLM integration
+197. Conversational chatbot
+198. Source citations
+199. Evaluation pipeline
+200. Production deployment
