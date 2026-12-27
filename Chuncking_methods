@@ -1,0 +1,188 @@
+3.1. Chunking Fundamentals
+No.	Concept	Status
+1	What is chunking?	✅ Completed
+2	Why chunking is required	✅ Completed
+3	Context window in LLMs	✅ Completed
+4	Context window limitations	✅ Completed
+5	Tokenization fundamentals	✅ Completed
+6	Chunking vs tokenization	✅ Completed
+7	Chunk size	Pending
+8	Chunk overlap	Pending
+9	Chunk boundaries	Pending
+10	Chunk granularity	Pending
+11	Context preservation	Pending
+12	Minimum and maximum chunk size	Pending
+13	Chunk metadata	Pending
+3.2. Tokenization Methods
+14. Character-level tokenization
+15. Word-level tokenization
+16. Subword-level tokenization
+17. Byte-level tokenization
+3.3. Tokenization Algorithms
+18. Byte Pair Encoding (BPE)
+19. WordPiece
+20. Unigram
+21. Byte-level BPE
+22. Vocabulary construction
+23. Token ID generation
+24. Special tokens
+25. Unknown tokens
+26. Tokenizer training
+27. Tokenizer inference
+28. Tokenizer selection
+29. Tokenization impact on chunking
+3.4. Basic Chunking Methods
+30. Fixed-size chunking
+31. Character-based chunking
+32. Word-based chunking
+33. Token-based chunking
+34. Sentence-based chunking
+35. Paragraph-based chunking
+36. Sliding window chunking
+37. Overlapping chunking
+38. Non-overlapping chunking
+3.5. Intermediate Chunking Methods
+39. Recursive chunking
+40. Document structure-aware chunking
+41. Markdown-based chunking
+42. HTML-based chunking
+43. Code-aware chunking
+44. Table-aware chunking
+45. Page-based chunking
+46. Section-based chunking
+47. Layout-aware chunking
+3.6. Advanced Chunking Methods
+48. Semantic chunking
+49. Hierarchical chunking
+50. Parent-child chunking
+51. Agentic chunking
+52. Proposition-based chunking
+53. Late chunking
+54. Multimodal chunking
+55. Dynamic chunking
+56. Adaptive chunking
+57. Hybrid chunking
+3.7. Internal Algorithms and Programming Techniques
+58. String slicing
+59. String splitting
+60. Regular expressions (Regex)
+61. Sliding window algorithm
+62. Recursive splitting algorithm
+63. Sentence boundary detection
+64. Paragraph boundary detection
+65. Delimiter-based splitting
+66. Greedy chunk construction
+67. Tree traversal algorithms
+68. Abstract Syntax Tree (AST) parsing
+69. Document layout analysis
+70. Hierarchical clustering
+71. Transformer-based contextual embeddings
+72. LLM-based chunk boundary detection
+3.8. Mathematical Foundations for Semantic Chunking
+73. Scalars and vectors
+74. Vector dimensions
+75. Vector representation of sentences
+76. Vector magnitude
+77. Dot product
+78. Cosine similarity
+79. Cosine distance
+80. Euclidean distance
+81. Manhattan distance
+82. Similarity matrices
+83. Mean
+84. Variance
+85. Standard deviation
+86. Percentiles
+87. Interquartile range (IQR)
+88. Similarity thresholds
+89. Distance thresholds
+90. Percentile-based breakpoint detection
+91. Standard deviation-based breakpoint detection
+92. Interquartile-based breakpoint detection
+93. Gradient-based breakpoint detection
+94. Semantic boundary detection
+3.9. Chunking Configuration and Optimization
+95. Chunk size selection
+96. Chunk overlap selection
+97. Chunk size vs overlap
+98. Small chunks vs large chunks
+99. Fixed-size vs variable-size chunks
+100. Dynamic chunk sizing
+101. Context preservation techniques
+102. Sentence continuity
+103. Preserving document hierarchy
+104. Preserving table relationships
+105. Preserving code dependencies
+106. Duplicate chunk detection
+107. Redundant information removal
+108. Chunk merging
+109. Chunk splitting
+110. Chunk metadata enrichment
+111. Chunk compression
+112. Token budget management
+113. Embedding model input limitations
+114. LLM context window management
+3.10. Chunking Evaluation
+115. Chunk quality evaluation
+116. Semantic coherence
+117. Information completeness
+118. Context preservation evaluation
+119. Chunk redundancy evaluation
+120. Retrieval accuracy
+121. Retrieval precision
+122. Retrieval recall
+123. Precision@K
+124. Recall@K
+125. Chunking impact on hallucinations
+126. Chunking impact on response quality
+127. Chunking impact on latency
+128. Chunking impact on token cost
+129. Chunking impact on storage cost
+130. Benchmarking chunking methods
+131. Experimental chunk size optimization
+132. A/B testing chunking strategies
+3.11. Production-Level Chunking
+133. Chunking pipeline architecture
+134. Large document processing
+135. Batch chunking
+136. Parallel chunking
+137. Asynchronous chunking
+138. Incremental chunking
+139. Document versioning
+140. Chunk versioning
+141. Unique chunk ID generation
+142. Chunk deduplication
+143. Chunk caching
+144. Chunk indexing
+145. Chunk storage
+146. Chunk metadata management
+147. Multi-format document chunking
+148. Multi-language document chunking
+149. Enterprise document chunking
+150. Chunking error handling
+151. Chunking performance monitoring
+152. Chunking scalability
+153. Chunking strategy selection
+154. Production chunking best practices
+3.12. Practical Implementation — Later
+155. Character-based chunking using Python
+156. Word-based chunking using Python
+157. Token-based chunking using Python
+158. Sentence-based chunking using Python
+159. Paragraph-based chunking using Python
+160. Sliding window chunking using Python
+161. Recursive chunking implementation
+162. Semantic chunking implementation
+163. Hierarchical chunking implementation
+164. Parent-child chunking implementation
+165. Agentic chunking implementation
+166. Late chunking implementation
+167. Code-aware chunking implementation
+168. Table-aware chunking implementation
+169. Multimodal chunking implementation
+170. Chunking using LangChain
+171. Chunking using LlamaIndex
+172. Custom chunking engine development
+173. Chunking methods comparison
+174. Automated chunking evaluation
+175. Production-ready chunking pipeline
