@@ -213,3 +213,161 @@ Official references:
 - https://code.claude.com/docs/en/overview
 - https://claude.com/product/cowork
 - https://platform.claude.com/docs/en/agent-sdk/overview
+
+5. What are the main components of an AI agent architecture?
+
+Answer:
+A modern LLM-based AI agent combines a pretrained model with conventional software components that enable goal-oriented decision-making, tool execution, observation and adaptation. Not every component requires AI, and not every component needs to be implemented as a separate module.
+
+Architecture:
+User Goal
+    -> Agent Orchestrator loads instructions, tools, memory and state
+    -> LLM interprets context and selects next action
+    -> Guardrails validate the action and permissions
+    -> Tool Executor performs the operation
+    -> External Environment returns an observation
+    -> Orchestrator updates state and memory
+    -> Evaluate progress and stopping conditions
+    -> Continue with the LLM or return final response
+
+Main components:
+
+1. LLM (intelligence layer):
+Provides language understanding, reasoning, planning, tool selection and response generation. An existing pretrained model can be reused without additional training.
+
+2. System Instructions:
+Define the agent's role, responsibilities, objectives and restrictions.
+Example: "You are an AWS Monitoring Agent. Investigate failures using read-only tools. Do not modify production resources."
+Instructions guide behavior but do not replace actual authorization controls.
+
+3. Perception:
+Collects information from the external environment. A browser agent uses DOM data, accessibility information or screenshots; an AWS agent uses logs and metrics; a coding agent uses source files; a robotics agent may use physical sensors.
+
+4. Reasoning:
+Interprets information and determines an appropriate next action. For example, a MongoDB connection timeout may justify investigating Lambda VPC connectivity, security groups, network routing and database availability. These are possible causes, not confirmed findings.
+
+5. Planning:
+Determines the approach to achieve the objective.
+- Upfront planning: generate a plan before executing actions.
+- Dynamic planning: select the next action based on the latest observation.
+- Hybrid planning: create an initial plan and revise it as needed.
+A separate planning module is optional.
+
+6. Tool Registry:
+Defines the capabilities available to the model, including tool names, descriptions and argument schemas.
+
+Example tool definition:
+{
+  "name": "get_cloudwatch_logs",
+  "description": "Retrieve logs for an AWS Lambda function",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "function_name": {"type": "string"}
+    },
+    "required": ["function_name"]
+  }
+}
+
+7. Tool Executor:
+Validates and executes a requested function or API using conventional software.
+Example LLM instruction:
+{
+  "tool": "get_cloudwatch_logs",
+  "arguments": {"function_name": "order-service"}
+}
+The application executes the function through the AWS SDK and returns the results. The LLM does not itself execute the AWS API call.
+
+8. Short-Term Memory:
+Maintains relevant context for the current task, including conversation history, tool requests and observations.
+Example: CloudWatch logs indicate MongoDB timeout; Lambda configuration shows VPC enabled; metrics show a 25% failure rate.
+Relevant context is sent to the model during subsequent inference.
+
+9. Long-Term Memory:
+Optionally stores information across tasks or sessions, such as previous investigations, user preferences and confirmed resolutions. PostgreSQL, MongoDB, Redis, vector databases or files can be used depending on requirements. Historical information is context, not proof of the current root cause. Memory does not update the model's trained parameters.
+
+10. State Management:
+Tracks execution progress, task status, step count, completed actions, pending approvals and other operational information.
+Example:
+{
+  "task_id": "TASK001",
+  "status": "IN_PROGRESS",
+  "current_step": 3,
+  "max_steps": 20,
+  "approval_required": false
+}
+Persistent state can support resuming interrupted tasks. Memory and state can overlap but serve different purposes.
+
+11. Orchestrator:
+Coordinates model calls, tool selection requests, validation, execution, observations, memory, state, retries and termination. It can be implemented using ordinary Python, JavaScript or other backend programming.
+
+Simplified pseudocode:
+    for step in range(MAX_STEPS):
+        response = call_llm(
+            instructions=instructions,
+            messages=memory,
+            tools=available_tools
+        )
+
+        if response.has_tool_call:
+            validate_tool_call(response.tool_call)
+            result = execute_tool(response.tool_call)
+            memory.append(response)
+            memory.append(result)
+        else:
+            return response.text
+
+    return "Execution limit reached; task may be incomplete."
+
+This is illustrative pseudocode. A working implementation needs provider-specific message formatting, authorization, timeouts, error handling, support for multiple tool calls when applicable, and independent result verification.
+
+12. Observation:
+Collects the actual result of an action and returns it to the agent. For example, get_lambda_configuration("order-service") may return VPC enabled, timeout 30 seconds and memory 512 MB. Observations allow the agent to adapt its behavior.
+
+13. Evaluation:
+Checks whether the objective is achieved and the output is supported by evidence. Evaluation can use deterministic rules, automated tests, an LLM, or a combination.
+Example: logs retrieved, error identified, configuration inspected, exact root cause not yet confirmed.
+A model claiming success is not sufficient evidence of success.
+
+14. Guardrails:
+Enforce permissions, input/output validation, tool allowlists, sensitive data protection, resource and cost limits, and prompt injection defenses. Critical controls must be enforced outside the LLM.
+
+15. Human-in-the-Loop:
+Requests approval before sensitive or consequential actions. A read-only monitoring agent may propose a security group change but must not perform it without appropriate authorization. Approval does not override underlying permission boundaries.
+
+16. Termination Conditions:
+Stop execution when the goal is achieved, maximum steps or time is reached, a blocking error occurs, or human intervention is required.
+Example limits: MAX_STEPS = 20, MAX_EXECUTION_TIME_SECONDS = 300, MAX_RETRIES = 3.
+
+17. Observability (production concern):
+Record execution traces, tool calls, latency, errors, model usage, costs and evaluation outcomes while protecting sensitive data.
+
+LLM responsibilities:
+- Understand the user goal and context.
+- Reason and plan when needed.
+- Select tools and interpret their results.
+- Generate a final response.
+
+Conventional software responsibilities:
+- Orchestrate calls to the model.
+- Execute tools, APIs and database operations.
+- Manage memory and state.
+- Enforce permissions, validation and stopping conditions.
+- Track execution and verify outcomes.
+
+Minimum LLM-based tool-using agent:
+Pretrained LLM + Instructions + Tools + Execution Loop + Basic State + Safety Controls.
+
+Production architecture may additionally include persistent state, long-term memory, RAG, dedicated planning, evaluation, human approval and observability. Multi-agent orchestration and vector databases are optional, not mandatory. Agents in general can also use non-LLM decision mechanisms.
+
+Practical AWS CloudWatch example:
+User asks why order-service Lambda is failing.
+    -> Retrieve relevant logs
+    -> Observe MongoDB connection timeout
+    -> Inspect Lambda configuration and metrics
+    -> Evaluate evidence
+    -> Recommend further network checks
+    -> Stop without unauthorized production changes
+
+Key takeaway:
+LLM thinks and selects actions; tools provide capabilities; the orchestrator coordinates execution; memory preserves context; state tracks progress; evaluation verifies outcomes; guardrails enforce boundaries.
