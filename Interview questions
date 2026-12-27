@@ -90,3 +90,126 @@ Official references:
 - https://www.anthropic.com/research/building-effective-agents
 - https://www.anthropic.com/news/developing-computer-use
 - https://developer.chrome.com/docs/extensions/develop
+
+3. What are AI agents, and how do they work?
+
+Answer:
+An AI agent is a goal-oriented software system that observes its environment, makes decisions, performs actions, and evaluates their results to achieve a specific objective.
+
+A modern LLM-based agent typically combines an existing pretrained LLM with system instructions, tools, state, memory, an execution loop, and safety controls. It is not necessarily a separately trained model.
+
+LLM = language understanding, reasoning and decision-making.
+Tool = external capability, such as a function or API.
+AI Agent = model + instructions + tools + state + execution loop.
+Agentic AI = architectural approach for goal-oriented execution using one or more agents.
+
+How to develop an AI agent:
+1. Select a capable pretrained LLM.
+2. Define the agent's role and responsibilities through system instructions.
+3. Implement tools using conventional programming and expose their schemas.
+4. Build an orchestrator to validate and execute tool requests.
+5. Return observations to the LLM and maintain task state.
+6. Repeat until the objective is achieved, a limit is reached, or human input is required.
+
+Execution flow:
+User Goal
+    -> LLM receives instructions, context and tools
+    -> LLM selects next action
+    -> Orchestrator validates and executes tool
+    -> Tool returns observation
+    -> Update task state and send result back to LLM
+    -> Decide whether to continue or stop
+    -> Final response
+
+Example: AWS Monitoring Agent
+User: "Find out why my order-service Lambda is failing."
+
+Available tools:
+- get_cloudwatch_logs(function_name)
+- get_lambda_configuration(function_name)
+- get_lambda_metrics(function_name)
+
+Iteration 1: Retrieve CloudWatch logs. Observe a MongoDB connection timeout.
+Iteration 2: Inspect Lambda configuration. Observe that VPC networking is enabled.
+Iteration 3: Retrieve metrics. Observe 25 failures out of 100 invocations and an average duration of 28 seconds.
+Iteration 4: Summarize the observed connectivity failure and recommend further networking checks. Do not claim that a particular root cause has been proven.
+
+The LLM dynamically selects tools based on previous observations rather than necessarily following a developer-defined sequence. The application executes AWS SDK operations, validates permissions, maintains state, and enforces stopping conditions. The example data is hypothetical.
+
+Can multiple agents use the same LLM?
+Yes. For example, an AWS agent, GitHub agent, database agent and testing agent can share the same pretrained model while having different instructions, tools, permissions and task state. They do not require separately trained models.
+
+Illustrative Python configuration:
+    aws_agent = Agent(
+        name="AWS Agent",
+        model=shared_llm,
+        instructions="Investigate AWS failures without modifying resources",
+        tools=[get_cloudwatch_logs, get_lambda_configuration]
+    )
+
+    github_agent = Agent(
+        name="GitHub Agent",
+        model=shared_llm,
+        instructions="Investigate source code",
+        tools=[get_repository, get_commits]
+    )
+
+This is configuration pseudocode, not a complete implementation. The model client, tool schemas, execution loop and guardrails must also be implemented.
+
+Does an agent learn during execution?
+Ordinary inference, tool use, execution history and memory storage do not update the underlying model weights. The agent adapts to new observations by using them as context. Additional training or fine-tuning is optional.
+
+Production considerations:
+- Validate tool arguments and enforce least-privilege permissions.
+- Limit iterations, time and cost.
+- Handle tool failures and retries.
+- Verify outcomes rather than assuming success.
+- Require approval before sensitive or destructive actions.
+- Treat external content as untrusted.
+
+4. What are real-world examples of Agentic AI in Claude apart from the Chrome extension?
+
+Answer:
+Different agentic applications can reuse the same fundamental architecture while operating in different environments. Their underlying models, instructions, tools, permissions and orchestration may differ.
+
+A. Claude Code (coding agent)
+Tools: file reading/editing, code search, terminal commands, testing.
+Flow:
+User Requirement -> Inspect Repository -> Read Code -> Implement Changes
+    -> Run Tests -> Observe Failures -> Fix and Retest -> Report
+The model selects actions; conventional software performs file operations and executes commands.
+
+B. Claude Research (research agent)
+Tools: web search, retrieval, source reading, agent delegation.
+Flow:
+Research Request -> Lead Agent Plans -> Delegate to Research Subagents
+    -> Collect Findings -> Synthesize Evidence -> Final Report
+Anthropic has publicly described an orchestrator-worker research architecture using a lead agent and multiple research subagents.
+
+C. Claude Cowork (knowledge-work agent)
+Tools: permitted file access, document processing, connected applications and task execution.
+Flow:
+User Goal -> Inspect Files -> Analyze Data -> Create Deliverable
+    -> Verify Results -> Report
+Example: consolidate multiple spreadsheets into a report.
+
+D. Computer Use (computer interaction capability)
+Tools: screenshots, mouse clicks, keyboard input and scrolling.
+Flow:
+User Goal -> Capture Screen -> LLM Interprets Screen -> Select Action
+    -> Execute Action -> Capture Updated Screen -> Repeat
+This capability can support agents interacting with graphical applications, not just websites.
+
+E. Claude Agent SDK (agent development toolkit)
+A developer toolkit, not a standalone agent. It can be used to build specialized agents with tool access, state and orchestration. Examples include AWS DevOps agents, database agents, testing agents and customer support agents.
+
+Key takeaway:
+A browser agent, coding agent, research agent and business agent all use the idea of model-driven decisions and tool execution. Their available capabilities and environments determine the tasks they can perform. These examples describe general architectures and publicly documented capabilities, not proprietary source code.
+
+Official references:
+- https://www.anthropic.com/research/building-effective-agents
+- https://www.anthropic.com/research/multi-agent-research-system
+- https://www.anthropic.com/news/developing-computer-use
+- https://code.claude.com/docs/en/overview
+- https://claude.com/product/cowork
+- https://platform.claude.com/docs/en/agent-sdk/overview
