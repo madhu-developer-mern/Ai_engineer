@@ -302,3 +302,97 @@ Limitation: Chunk 2 preserves the relationship between temperature and humidity 
 
 
 Next lesson: Recursive chunking.
+
+8. RECURSIVE CHUNKING
+---------------------
+Definition: Split text using an ordered hierarchy of natural boundaries. Recursively split oversized segments at finer boundaries until they fit the maximum size. Some implementations greedily merge adjacent pieces that fit.
+
+Why required: Fixed-size and sliding-window splitting do not inherently respect sentences or paragraphs.
+
+Example (same sample document, two paragraphs):
+Paragraph 1:
+The tracker monitors temperature and humidity.
+The device sends data to the cloud.
+
+Paragraph 2:
+The battery supports continuous shipment monitoring.
+
+Configuration: maximum 8 words, overlap 0, separator priority paragraph -> sentence -> word.
+Total = 19 words. Split at paragraph boundaries:
+P1 = 13 words > 8; split again at sentence boundaries.
+P2 = 6 words <= 8; accept.
+P1 produces S1 = 6 words and S2 = 7 words; both fit.
+Final chunks in source order:
+1. The tracker monitors temperature and humidity. (6 words)
+2. The device sends data to the cloud. (7 words)
+3. The battery supports continuous shipment monitoring. (6 words)
+
+Algorithm:
+1. Measure segment length.
+2. If length <= maximum size, accept (base case).
+3. Otherwise split using the next applicable boundary.
+4. Recursively process oversized segments at finer boundaries.
+5. At the finest level, use a size-enforcing fallback or explicitly handle an indivisible oversized unit.
+6. Optionally merge adjacent pieces that fit, accounting for separators; preserve source order and metadata.
+7. Overlap may be configured.
+No new ML/DL training is needed for basic separator-based recursion.
+This is a simplified teaching algorithm; actual library separators and merging rules vary.
+
+CLARIFICATION: SINGLE-WORD CHUNKS AND CONTEXT FRAGMENTATION
+---------------------------------------------------------
+Sample: The tracker continuously monitors temperature and humidity during shipment.
+9 words, maximum chunk size 8.
+With word-level fallback and no overlap:
+Chunk 1 (8 words): The tracker continuously monitors temperature and humidity during
+Chunk 2 (1 word): shipment.
+The second chunk is technically valid but often weak for independent retrieval because it lacks context.
+
+Possible solutions:
+- With overlap of 3 words, chunk 2 becomes "and humidity during shipment." (4 words). Context improves but the subject and verb remain missing.
+- Increase maximum size to 9 or more words if the embedding model permits; retain the whole sentence.
+- Set a minimum target size and rebalance or merge small adjacent pieces when they fit. Never exceed a hard model limit merely to satisfy a target minimum.
+- Use boundary-aware chunking with appropriate token measurement and retrieval evaluation.
+
+Recursive chunking does not guarantee semantically complete chunks. Maximum size is a limit, not the required length of every chunk.
+
+Next lesson: Sentence-based and paragraph-based chunking.
+
+
+9. SENTENCE-BASED AND PARAGRAPH-BASED CHUNKING
+---------------------------------------------
+SENTENCE-BASED CHUNKING
+Definition: Use complete sentences as natural splitting units. One sentence per chunk is a simple variant; greedy sentence packing combines adjacent sentences up to a size budget.
+Sentence Boundary Detection (SBD) identifies starts and ends. A period is a useful heuristic but not every period marks a sentence end (Dr., 3.5, URLs). Rule-based or learned sentence segmenters can handle more cases.
+
+Same sample document: S1 = 6 words, S2 = 7 words, S3 = 6 words.
+S1: The tracker monitors temperature and humidity.
+S2: The device sends data to the cloud.
+S3: The battery supports continuous shipment monitoring.
+
+Configuration: max 10 words, overlap 0.
+Add S1 (6); adding S2 would give 13 > 10, so flush S1.
+Add S2 (7); adding S3 would give 13 > 10, so flush S2.
+Add S3 (6); end of document, flush.
+Output = 3 chunks (6,7,6 words).
+With max 13 words: combine S1+S2 (13), then S3 (6). Output = 2 chunks.
+Algorithm: detect sentence boundaries; append complete sentences to current buffer while combined measured length fits; flush buffer when the next sentence would exceed limit; flush any remaining text. If a single sentence exceeds hard limit, apply a finer splitter or handle explicitly. Count actual separators/tokens for model limits.
+
+PARAGRAPH-BASED CHUNKING
+Definition: Use paragraphs as the primary splitting units. Blank lines or parsed document structure can identify boundaries.
+Same example: P1 contains S1+S2 (13 words); P2 contains S3 (6 words).
+With max 15 words, overlap 0:
+Accept P1 (13). Adding P2 gives 19 > 15, so flush P1.
+Accept P2 (6). End of document, flush.
+Output:
+1. The tracker monitors temperature and humidity. The device sends data to the cloud. (13 words)
+2. The battery supports continuous shipment monitoring. (6 words)
+If max is 10 words, P1 is too large: plain paragraph splitting alone cannot satisfy the limit; use sentence fallback (recursive approach).
+Paragraph boundaries need not equal line breaks. PDFs and HTML may require document parsing to distinguish line wraps from paragraphs.
+
+Comparison:
+Fixed-size uses count; sliding window repeats adjacent units; sentence-based respects sentence boundaries; paragraph-based respects paragraph boundaries; recursive uses multiple levels when necessary.
+Sentence/paragraph packing does not itself understand semantic meaning. Multiple complete sentences may discuss different topics; a paragraph may be oversized or contain unrelated text.
+Production: use appropriate sentence/paragraph detection, measure length with the embedding tokenizer, preserve headings/source offsets, and evaluate retrieval. No new model training is required for rule-based splitting.
+
+Next lesson: Document structure-aware chunking.
+
