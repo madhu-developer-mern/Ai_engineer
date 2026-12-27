@@ -396,3 +396,85 @@ Production: use appropriate sentence/paragraph detection, measure length with th
 
 Next lesson: Document structure-aware chunking.
 
+10. DOCUMENT STRUCTURE-AWARE CHUNKING
+-------------------------------------
+Definition: Divide documents using structural boundaries such as headings, subheadings, sections, paragraphs, lists and tables. Preserve section context, rather than splitting only by length.
+
+Why required: A passage such as "An alert is generated below 20%." is ambiguous by itself. The heading "Battery Management" identifies what the percentage refers to.
+
+Simple example (hypothetical device manual, not verified specifications):
+# Battery Management
+Charge the device before starting a trip.
+An alert is generated below 20%.
+
+# Temperature Monitoring
+The device measures temperature every minute.
+An alert is generated above 8°C.
+
+# Network Connectivity
+The device uses a cellular network.
+Check the SIM card if connectivity fails.
+
+Algorithm:
+1. Parse the document into ordered heading and content blocks.
+2. Initialize CurrentHeading = empty and CurrentContent = empty.
+3. Read the next block. If it is a heading, save the previous content as a chunk if nonempty, set the new heading, and reset the content buffer.
+4. If it is a content block, append it to the current buffer.
+5. Repeat until the document ends; save remaining content.
+6. For nested headings, maintain a heading path (stack): remove headings of the same or deeper level before adding the new heading.
+7. Enforce the configured size limit within each section, using recursive or token-based splitting for oversized sections.
+8. Save source metadata, heading path and available page/offset information with each chunk.
+
+Manual execution:
+Read Battery Management -> set current heading.
+Read the next two sentences -> accumulate content.
+Encounter Temperature Monitoring -> flush Chunk 1, reset buffer and heading.
+Read next two sentences -> accumulate content.
+Encounter Network Connectivity -> flush Chunk 2, reset buffer and heading.
+Read remaining two sentences -> flush Chunk 3 at end of document.
+
+Output:
+Chunk 1, heading Battery Management: Charge the device before starting a trip. An alert is generated below 20%.
+Chunk 2, heading Temperature Monitoring: The device measures temperature every minute. An alert is generated above 8°C.
+Chunk 3, heading Network Connectivity: The device uses a cellular network. Check the SIM card if connectivity fails.
+
+Example oversized section:
+Battery Management body = 2000 tokens, maximum body chunk size = 500 tokens, zero overlap.
+Fixed-token splitting gives four 500-token body chunks with the same heading metadata.
+If the heading is included in the embedding input, account for its tokens and any special tokens within the actual model input budget.
+
+Document formats: Markdown heading markers, HTML headings, Word styles or inferred PDF layout. PDF layout parsing may be imperfect. Metadata alone does not influence vector similarity unless the retrieval system explicitly uses it; consider including relevant heading context in embedding text and retrieved context.
+No new AI model training is required for basic rule-based chunking, though a parser may use pretrained models.
+
+
+STRUCTURE-AWARE CHUNKING - DOCUMENTS WITHOUT HEADINGS
+----------------------------------------------------
+If headings are absent, heading-based chunking cannot directly identify topic boundaries. Other existing structural cues (paragraphs, lists, tables, layout) may still be usable.
+
+Example without headings:
+Charge the device before starting a trip.
+An alert is generated below 20%.
+
+The device measures temperature every minute.
+An alert is generated above 8°C.
+
+The device uses a cellular network.
+Check the SIM card if connectivity fails.
+
+Fallback approaches:
+1. Paragraph-based chunking: split at the blank lines, retaining each pair of related sentences as a paragraph chunk.
+2. Recursive chunking: when paragraphs are absent or oversized, use sentence, word or token boundaries with a size budget.
+3. Semantic chunking: when a continuous passage contains multiple topics without reliable structural boundaries, use pretrained embeddings and similarity calculations to estimate where the meaning changes. The hoped-for groups are battery-related, temperature-related and network-related information. These are illustrative groups, not measured model output; actual results depend on model, context window and thresholds.
+4. Token-based chunking with overlap: a baseline fallback when reliable natural boundaries are unavailable.
+
+Selection:
+- Reliable headings/sections: structure-aware.
+- Paragraphs: paragraph-based.
+- Sentences only: sentence-based or recursive.
+- Mixed topics and no clear boundaries: consider semantic chunking.
+- No reliable natural boundaries: token-based with overlap.
+
+Production systems may combine these approaches. No method guarantees that a chunk contains all the context required to answer a question; evaluate retrieval on actual queries.
+
+Next lesson: Semantic chunking.
+
