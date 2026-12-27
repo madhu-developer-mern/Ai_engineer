@@ -478,3 +478,73 @@ Production systems may combine these approaches. No method guarantees that a chu
 
 Next lesson: Semantic chunking.
 
+11. SEMANTIC CHUNKING
+---------------------
+Definition: Use semantic embeddings and similarity/distance measurements to estimate changes in meaning and select chunk boundaries.
+
+Why required: A document may contain multiple topics without headings or clear paragraph boundaries. Basic count-based and separator-based methods do not inherently detect topic transitions.
+
+Sample document (hypothetical tracker specifications):
+S1: The tracker contains a rechargeable battery.
+S2: The battery supports 30 days of operation.
+S3: The tracker measures temperature every minute.
+S4: Temperature alerts are generated above 8°C.
+S5: The device connects using a cellular network.
+S6: The SIM card provides internet connectivity.
+
+Step 1: Apply sentence boundary detection to produce six ordered sentences.
+Step 2: Generate embeddings with the same pretrained embedding model.
+Illustrative vectors (manually selected, not measured model output):
+S1 = [1.0, 0.0, 0.0]
+S2 = [0.9, 0.1, 0.0]
+S3 = [0.0, 1.0, 0.0]
+S4 = [0.1, 0.9, 0.0]
+S5 = [0.0, 0.0, 1.0]
+S6 = [0.0, 0.1, 0.9]
+Real embeddings generally have many dimensions; individual dimensions do not necessarily correspond to topics.
+
+Step 3: Calculate cosine similarity between adjacent sentences.
+cos(A,B) = dot(A,B) / (norm(A)*norm(B)) for nonzero vectors.
+dot(A,B) = sum(A_i*B_i)
+norm(A) = sqrt(sum(A_i^2))
+
+Worked example S1 vs S2:
+dot = 1*0.9 + 0*0.1 + 0*0 = 0.9.
+norm(S1) = 1.
+norm(S2) = sqrt(0.81+0.01) = sqrt(0.82).
+cosine = 0.9/sqrt(0.82) = 0.9938837.
+
+Adjacent similarities:
+S1-S2: 0.9938837
+S2-S3: 0.1104315
+S3-S4: 0.9938837
+S4-S5: 0.0
+S5-S6: 0.9938837
+
+Cosine similarity ranges from -1 to +1. It measures directional alignment, not probability or a guaranteed semantic judgment.
+
+Step 4: Apply illustrative similarity threshold T = 0.70.
+If similarity >= T, retain both adjacent sentences in the same chunk.
+If similarity < T, close the current chunk and start a new one.
+Breakpoints occur after S2 and S4.
+
+Step 5: Final chunks:
+Chunk 1 (S1+S2): The tracker contains a rechargeable battery. The battery supports 30 days of operation.
+Chunk 2 (S3+S4): The tracker measures temperature every minute. Temperature alerts are generated above 8°C.
+Chunk 3 (S5+S6): The device connects using a cellular network. The SIM card provides internet connectivity.
+All six source sentences retained in order without duplication.
+
+Equivalent cosine distance = 1 - cosine similarity. In this example, split if distance > 0.30.
+Internal algorithm: detect sentences; embed them; initialize buffer with first sentence; calculate each adjacent similarity; flush buffer on low similarity; append next sentence; flush remaining buffer at end. For an empty document emit no chunks.
+N sentences require N-1 adjacent comparisons. This basic version uses independent sentence embeddings and a fixed threshold. Other variants use buffered sentence groups, percentile/statistical thresholds or comparisons against a current chunk representation.
+
+Production considerations:
+- Threshold 0.70 is illustrative, not universally optimal. Tune using representative documents and retrieval evaluation.
+- Enforce actual embedding model token limits; split oversized chunks with recursive/token-based fallback and consider merging undersized chunks.
+- Keep source offsets and metadata.
+- Use batch embedding where appropriate. Boundary-detection sentence embeddings differ from final chunk embeddings used for vector indexing.
+- Pretrained embedding models can be used without new model training; a generative LLM is not required.
+- Ambiguous references and gradual topic transitions may cause incorrect boundaries.
+- Embedding model internals and practical coding are deferred to later lessons.
+
+Next lesson: Hierarchical and parent-child chunking (after semantic chunking review).
