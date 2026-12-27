@@ -51,7 +51,7 @@ Typical document RAG: split text into chunks, then the embedding model tokenizes
 
 5. FIRST CHUNKING METHOD: FIXED-SIZE CHUNKING
 --------------------------------------------
-Status: In progress (definition and input configuration covered).
+Status: Completed (basic non-overlapping fixed-size chunking; practical implementation deferred).
 
 Definition:
 Fixed-size chunking divides text into segments using a predefined length. The measurement unit may be characters, words or tokens. The final chunk may be smaller than the configured size.
@@ -74,14 +74,64 @@ Chunk unit      = Words
 Chunk size      = 5 words
 Chunk overlap   = 0 words
 
+Internal working - manual calculation
+-------------------------------------
+Step 1: Prepare the input document (19 whitespace-separated words).
+Step 2: Set chunk size S = 5 words, overlap = 0.
+Step 3: Split into words and assign positions:
+1 The, 2 tracker, 3 monitors, 4 temperature, 5 and,
+6 humidity., 7 The, 8 device, 9 sends, 10 data,
+11 to, 12 the, 13 cloud., 14 The, 15 battery,
+16 supports, 17 continuous, 18 shipment, 19 monitoring.
+
+Step 4: Calculate the number of chunks:
+N = total words = 19
+S = chunk size = 5
+Number of chunks = ceil(N / S) = ceil(19 / 5) = 4.
+
+Step 5: Calculate the boundaries for each chunk i (1-based):
+start = (i - 1) * S + 1
+end = min(i * S, N)
+The next chunk starts immediately after the previous one ends.
+
+Step 6: Extract each chunk using the calculated positions:
+Chunk 1: positions 1-5   | 5 words | The tracker monitors temperature and
+Chunk 2: positions 6-10  | 5 words | humidity. The device sends data
+Chunk 3: positions 11-15 | 5 words | to the cloud. The battery
+Chunk 4: positions 16-19 | 4 words | supports continuous shipment monitoring.
+
+Validation: 5 + 5 + 5 + 4 = 19 words. No word omitted or duplicated.
+Whitespace splitting preserves punctuation attached to words but joining with spaces may normalize original whitespace. Original source offsets can be retained when exact formatting matters.
+
+Step 7: Internal algorithm (conceptual):
+Start at the first word.
+Take up to S consecutive words.
+Create a chunk with text and optional source metadata.
+Advance by S words.
+Repeat until no words remain.
+Basic splitting is deterministic and requires no ML/DL or LLM training. Processing is linear in the amount of input text for a straightforward implementation.
+
+Advantages:
+- Simple, fast, predictable and easy to implement.
+- Controls size in the selected measurement unit.
+- Useful as a baseline and for relatively uniform text.
+
+Limitations:
+- May break sentences and related information across boundaries.
+- Does not understand semantic meaning or document structure.
+- A fixed word count does not guarantee a fixed token count.
+- Small chunks may lose context; large chunks may dilute relevant information.
+
+Production considerations:
+Choose the unit and size based on document type, embedding model limits and retrieval evaluation. A 500-token chunk is an example configuration, not a universal optimum. Overlap or boundary-aware methods can improve continuity. These are separate upcoming lessons.
+
 Learning steps:
-[Done] Prepare the sample input document.
-[Done] Choose chunk unit, size and overlap.
-[Next] Understand chunk size in detail and identify the word boundaries.
-[Pending] Calculate the number of chunks.
-[Pending] Execute the splitting algorithm manually and inspect each chunk.
-[Pending] Understand advantages, limitations and production use.
+[Done] Prepare input.
+[Done] Configure unit, size and overlap.
+[Done] Identify word boundaries.
+[Done] Calculate total chunks.
+[Done] Manually generate and inspect all chunks.
+[Done] Understand advantages, limitations and production considerations.
+[Deferred] Practical coding and overlapping chunk calculations.
 
-We have not yet completed the manual splitting exercise or implemented code.
-
-Next lesson: Fixed-size chunking - chunk size and step-by-step execution.
+Next lesson: Character-based chunking (fixed-size variant).
