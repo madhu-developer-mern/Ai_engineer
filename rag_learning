@@ -134,4 +134,52 @@ Learning steps:
 [Done] Understand advantages, limitations and production considerations.
 [Deferred] Practical coding and overlapping chunk calculations.
 
-Next lesson: Character-based chunking (fixed-size variant).
+Next lesson: Token-based chunking (production-focused roadmap).
+
+6. TOKEN-BASED CHUNKING
+-----------------------
+Status: Basic non-overlapping method covered; practical implementation deferred.
+
+Definition: A fixed-size chunking variant that measures chunk length in tokenizer tokens rather than words or characters. It is useful for respecting embedding model input limits and managing the LLM context budget.
+
+Input (same sample, line breaks normalized to spaces):
+The tracker monitors temperature and humidity. The device sends data to the cloud. The battery supports continuous shipment monitoring.
+
+Configuration:
+Tokenizer: illustrative subword/BPE-style tokenizer (not actual measured model output).
+Chunk size S = 5 tokens; overlap = 0.
+19 whitespace-separated words; assume 22 tokens.
+
+Token positions (leading spaces omitted for readability):
+1 The, 2 tracker, 3 monitors, 4 temperature, 5 and,
+6 humidity, 7 ., 8 The, 9 device, 10 sends,
+11 data, 12 to, 13 the, 14 cloud, 15 .,
+16 The, 17 battery, 18 supports, 19 continuous, 20 shipment,
+21 monitoring, 22 .
+
+Actual tokenizer output varies. Real token IDs are vocabulary identifiers, not sequential positions. Spaces may be part of tokens.
+
+Number of chunks = ceil(N/S) = ceil(22/5) = 5.
+For chunk i (1-based), start = (i-1)*S+1; end = min(i*S,N).
+
+Generated chunks (token slices decoded to text, boundary whitespace omitted for display):
+1: tokens 1-5   | 5 tokens | The tracker monitors temperature and
+2: tokens 6-10  | 5 tokens | humidity. The device sends
+3: tokens 11-15 | 5 tokens | data to the cloud.
+4: tokens 16-20 | 5 tokens | The battery supports continuous shipment
+5: tokens 21-22 | 2 tokens | monitoring.
+
+Validation: 5+5+5+5+2 = 22 tokens; no token position skipped or repeated.
+Word-based example with the same size produces 4 chunks, while this illustrative token-based example produces 5.
+
+Internal algorithm:
+1. Encode text with the selected tokenizer into a sequence of vocabulary IDs.
+2. Slice the ID sequence into blocks of S consecutive tokens.
+3. Decode each slice into text, preserving source offsets and metadata where possible.
+4. Validate chunk token counts using the actual embedding tokenizer, including special-token overhead; tokenization can change at boundaries.
+5. Send chunks to the embedding model; it normally tokenizes its input again.
+
+Production:
+Use the tokenizer compatible with the embedding model when enforcing its input limit. The generation model may have a different tokenizer and context budget. Reserve space for special tokens and prompts as applicable. A 512-token chunk size is only an example, not a universal optimum. Choose size and overlap based on retrieval evaluation. Byte/subword boundaries can split words and even Unicode characters in some tokenizers; use boundary-aware splitting or safe decoding. Token-based splitting is deterministic for a fixed tokenizer and configuration and requires no new model training. It controls length but does not inherently preserve sentence meaning.
+
+Next lesson: Chunk overlap and sliding window algorithm.
