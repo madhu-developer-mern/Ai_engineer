@@ -238,4 +238,67 @@ Limitations: more chunks, duplicated context, indexing work and possible redunda
 
 Production guidance: combine a measured chunk size with a tested overlap. For example, S=500 and O=100 yields stride=400 and 20% overlap; this is a starting configuration, not a universal optimum. Check the embedding model token limit, evaluate retrieval quality and cost, and deduplicate or merge overlapping retrieved passages where appropriate. Sliding windows may also operate on words or characters.
 
+SLIDING WINDOW - SIMPLIFIED WORD-BASED EXAMPLE
+------------------------------------------------
+Why required:
+Fixed-size splitting can separate related words at chunk boundaries. Sliding window intentionally repeats some information to reduce context loss; it does not eliminate overlap. Set overlap to zero if no intentional duplication is wanted.
+
+Sample sentence:
+The tracker monitors temperature and humidity during shipment.
+
+Word positions:
+1 The, 2 tracker, 3 monitors, 4 temperature,
+5 and, 6 humidity, 7 during, 8 shipment.
+
+Configuration:
+N (total words) = 8
+S (window size) = 5 words
+O (overlap) = 3 words
+D (stride) = S - O = 5 - 3 = 2 words
+
+The window can hold 5 words but moves forward only 2 positions at a time.
+
+Manual execution:
+Iteration 1:
+Start = 1, End = min(1 + 5 - 1, 8) = 5.
+Chunk 1: The tracker monitors temperature and
+
+Iteration 2:
+Start = 1 + 2 = 3, End = min(3 + 5 - 1, 8) = 7.
+Chunk 2: monitors temperature and humidity during
+Repeated words from Chunk 1: monitors temperature and
+
+Iteration 3:
+Start = 3 + 2 = 5, End = min(5 + 5 - 1, 8) = 8.
+Chunk 3: and humidity during shipment.
+Repeated words from Chunk 2: and humidity during
+Stop because the document's final word has been reached.
+
+Number of chunks = 1 + ceil(max(0, N-S)/(S-O))
+                 = 1 + ceil((8-5)/2)
+                 = 3.
+
+Final chunk boundaries: 1-5, 3-7, 5-8.
+Total indexed word occurrences: 5 + 5 + 4 = 14.
+Extra repeated occurrences: 14 - 8 = 6.
+Configured overlap percentage: 3/5 * 100 = 60% (illustrative only).
+
+Core formulas (1-based positions):
+Stride = Size - Overlap
+NextStart = CurrentStart + Stride
+End = min(Start + Size - 1, N)
+
+Algorithm:
+1. Start at the first word.
+2. Extract up to S words.
+3. Save the chunk.
+4. If the final word is reached, stop.
+5. Otherwise move the window forward by D positions.
+6. Repeat.
+
+Validation: All 8 source word positions are covered. Adjacent chunks share 3 words. The final chunk is shorter. No model training, neural network, or LLM is required for this basic algorithm.
+
+Limitation: Chunk 2 preserves the relationship between temperature and humidity but does not include the tracker subject. Overlap improves the likelihood of preserving context, not a guarantee. Larger windows or boundary-aware chunking can help. In production, overlapping retrieved passages can be merged by source offsets to avoid sending duplicated text to the LLM.
+
+
 Next lesson: Recursive chunking.
