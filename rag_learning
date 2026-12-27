@@ -1,1 +1,87 @@
+RAG LEARNING NOTES
+==================
+Phase 3: Chunking
+Date: 2026-12-27
 
+1. WHAT IS CHUNKING?
+--------------------
+Chunking is the process of dividing a large document into smaller text segments called chunks. In RAG, chunks are indexed so that the retrieval system can find relevant information without sending the entire document to the language model.
+
+Typical ingestion pipeline:
+Document loading -> Parsing -> Text extraction -> Cleaning -> Chunking -> Embedding -> Vector indexing.
+
+Example: A device manual contains battery information, temperature monitoring, network connectivity and trip management. Instead of treating the entire manual as a single retrieval unit, we can create smaller chunks for these sections. A question about connectivity can then retrieve the relevant network section.
+
+2. WHY CHUNKING IS REQUIRED
+--------------------------
+- LLMs have finite context windows.
+- Smaller retrieval units can improve retrieval precision.
+- Sending relevant text instead of entire documents can reduce input token costs and latency.
+- Chunk metadata helps trace answers to source documents and sections.
+- Poor chunk boundaries can separate related information and reduce answer quality.
+- Smaller chunks are not always better; the right strategy depends on the documents and questions.
+
+Example: Retrieving three 500-token chunks instead of a 30,000-token document reduces the retrieved context from 30,000 to 1,500 tokens (95% reduction). These are illustrative counts, excluding prompt overhead.
+
+3. CONTEXT WINDOW
+-----------------
+The context window is the maximum token capacity of a model's active context, generally including input and output. System instructions, conversation history, retrieved information and generated output all consume this budget.
+
+Standard full self-attention has an N x N attention matrix for N tokens, with quadratic attention computation O(N^2). For example:
+8,000 tokens  -> 64,000,000 matrix entries
+30,000 tokens -> 900,000,000 matrix entries
+
+Optimized attention implementations can avoid storing the full matrix; actual model limits also depend on architecture, positional encoding, training, memory and serving configuration. The above token counts are examples, not universal model limits.
+
+4. TOKENIZATION AND CHUNKING
+---------------------------
+Tokenization divides text into units recognized by a tokenizer and maps them to token IDs. A token can be a word, subword, punctuation, whitespace-related unit or byte sequence. A token is not necessarily one word or one letter.
+
+Example (illustrative):
+"The tracker battery is low."
+Tokens: ["The", " tracker", " battery", " is", " low", "."]
+5 words; 6 tokens.
+
+Tokenization methods: character-level, word-level, subword-level, byte-level.
+Common learned tokenization algorithms: BPE, WordPiece, Unigram and byte-level BPE.
+
+BPE basics: start from basic symbols, count adjacent pairs, repeatedly merge the most frequent pair and save the learned merge rules. At inference, the tokenizer applies its existing vocabulary and rules; it does not retrain for every request.
+
+Typical document RAG: split text into chunks, then the embedding model tokenizes each chunk. Token-based chunking also uses a tokenizer during splitting to measure chunk length.
+
+5. FIRST CHUNKING METHOD: FIXED-SIZE CHUNKING
+--------------------------------------------
+Status: In progress (definition and input configuration covered).
+
+Definition:
+Fixed-size chunking divides text into segments using a predefined length. The measurement unit may be characters, words or tokens. The final chunk may be smaller than the configured size.
+
+Required configuration for our simple example:
+- Chunk unit: the measurement used (characters, words or tokens).
+- Chunk size: number of units per chunk.
+- Chunk overlap: number of units shared between consecutive chunks.
+
+Sample input document:
+The tracker monitors temperature and humidity.
+The device sends data to the cloud.
+The battery supports continuous shipment monitoring.
+
+Total words: 19 (using whitespace-separated words).
+
+Selected configuration for this lesson:
+Chunking method = Fixed-size
+Chunk unit      = Words
+Chunk size      = 5 words
+Chunk overlap   = 0 words
+
+Learning steps:
+[Done] Prepare the sample input document.
+[Done] Choose chunk unit, size and overlap.
+[Next] Understand chunk size in detail and identify the word boundaries.
+[Pending] Calculate the number of chunks.
+[Pending] Execute the splitting algorithm manually and inspect each chunk.
+[Pending] Understand advantages, limitations and production use.
+
+We have not yet completed the manual splitting exercise or implemented code.
+
+Next lesson: Fixed-size chunking - chunk size and step-by-step execution.
