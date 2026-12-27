@@ -1,1 +1,92 @@
+AI ENGINEERING - INTERVIEW QUESTIONS
+====================================
 
+1. What is Agentic AI, and how is it different from traditional LLM-based applications?
+
+Answer:
+Agentic AI is a goal-oriented software architecture in which an AI system can decide what actions to take, use tools, observe execution results, and adapt its approach to complete a task within defined boundaries.
+
+A traditional LLM application typically follows a request-response workflow. An agentic application allows the model to dynamically select the next action based on the goal and previous results. Traditional applications can also use tools; the important distinction is how much control over the workflow is delegated to the model.
+
+Traditional LLM:
+User -> LLM -> Response
+
+Agentic AI:
+User Goal -> LLM -> Select Tool -> Validate and Execute Tool
+          -> Observe Result -> LLM -> Decide Next Action
+          -> Repeat until completion or a stopping condition
+
+Core components:
+- Pretrained LLM: language understanding, reasoning and tool selection.
+- Tools: normal functions, APIs, databases or browser automation.
+- Orchestrator: validates and executes tool requests and manages the loop.
+- State/memory: preserves task context and execution history.
+- Guardrails: permissions, validation, limits and human approval.
+
+Does Agentic AI require billions of additional parameters?
+No. Agentic AI is an architectural approach, not a separate neural network. An existing pretrained LLM can be used without additional model training. There is no fixed parameter-count requirement, but the selected model must be sufficiently capable and reliable for its tasks. Agentic systems can also be built without LLMs.
+
+2. How does an Agentic AI browser extension, such as Claude in Chrome, perform tasks on different websites? Does the LLM generate scripts or decisions for browser automation to execute?
+
+Answer:
+A browser agent combines an LLM with generic browser automation tools and an execution loop. It does not need a separate integration for every website. The LLM decides what to do next; conventional software executes the requested browser operation and returns the result.
+
+Generic browser tools:
+- navigate(url): open a webpage.
+- read_page(): inspect DOM or accessibility information.
+- screenshot(): capture the visual browser state.
+- click(element_ref): click a referenced element.
+- type_text(element_ref, text): enter text.
+- scroll(direction, amount): inspect more content.
+
+Two possible approaches:
+A. Script generation: the LLM generates JavaScript or automation code, which a controlled runtime executes. This is flexible but requires strong sandboxing and validation.
+B. Structured tool calling: the LLM selects a predefined function and supplies structured arguments. The orchestrator validates the request and executes the function. This generally provides better control in production.
+
+Example structured tool request:
+{
+  "tool": "click",
+  "arguments": {
+    "element_ref": "ref_3"
+  }
+}
+
+Example: Investigate AWS Lambda CloudWatch logs using an authenticated browser session.
+User: "Check why my order-service Lambda is failing."
+
+1. LLM requests read_page() to inspect the AWS Console.
+2. Browser automation returns available elements, including CloudWatch.
+3. LLM selects the CloudWatch link; browser automation executes the click.
+4. LLM observes the new page and selects Log groups.
+5. Browser automation opens /aws/lambda/order-service and retrieves relevant log events.
+6. LLM analyzes the returned logs, for example a MongoDB connection timeout.
+7. If necessary, the LLM requests additional read-only inspection of Lambda networking configuration.
+8. LLM summarizes the evidence, distinguishes the observed error from an unconfirmed root cause, and stops.
+
+Execution flow:
+User Goal
+    -> LLM selects next action
+    -> Orchestrator validates the request
+    -> Browser automation executes action
+    -> Website returns updated state
+    -> Observation is sent back to the LLM
+    -> LLM decides whether to continue or finish
+
+Traditional browser automation:
+Developer defines action sequence -> Playwright executes
+
+Agentic browser automation:
+LLM dynamically selects action -> Playwright executes
+    -> LLM observes result -> LLM selects next action
+
+A single agent can perform this entire loop by repeatedly invoking the same LLM; separate LLM agents are not required for clicking, reading or extracting page data. Browser automation can use DOM/accessibility information or screenshots. Access is limited by browser permissions and the user's authenticated session. Production systems should enforce read-only boundaries where appropriate, user approval for sensitive changes, step limits and protection against prompt injection from websites.
+
+Key takeaway:
+We hardcode the available capabilities and safety boundaries, not necessarily the entire workflow. The LLM dynamically determines which capabilities to use.
+
+Note: This is an illustrative browser-agent architecture, not Anthropic's proprietary extension source code. The AWS example is hypothetical.
+
+Official references:
+- https://www.anthropic.com/research/building-effective-agents
+- https://www.anthropic.com/news/developing-computer-use
+- https://developer.chrome.com/docs/extensions/develop
